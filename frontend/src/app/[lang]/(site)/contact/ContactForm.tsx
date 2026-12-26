@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { keepValues } from "@/components/forms";
 import { sendLead, type LeadState } from "./actions";
 
 type Labels = {
@@ -31,7 +32,7 @@ export function ContactForm({ lang, labels, branches, defaults }: {
   );
 
   return (
-    <form action={action} className="grid gap-4 rounded-md border border-sand-300 bg-sand-0 p-6 sm:grid-cols-2" noValidate>
+    <form action={action} onSubmit={keepValues(action)} className="grid gap-4 rounded-md border border-sand-300 bg-sand-0 p-6 sm:grid-cols-2" noValidate>
       <input type="hidden" name="lang" value={lang} />
       <input type="hidden" name="source_page" value={`/${lang}/contact`} />
       {/* حقل مخفي للروبوتات (NFR-09): الإنسان لا يراه ولا يملؤه */}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Field, inputClass, Notice, SubmitButton } from "@/components/forms";
+import { Field, inputClass, keepValues, Notice, SubmitButton } from "@/components/forms";
 import type { AppDictionary } from "@/i18n/get-dictionary";
 import { quoteAction, uploadPrivate, type QuoteState } from "../actions";
 
@@ -56,7 +56,7 @@ export function QuoteActions({ lang, t, rfqId, quotationId, canDecide, approvalR
       {!canDecide && <p className="text-sm text-ink-muted">{approvalRequested ? t.approvalSent : t.needsApproval}</p>}
 
       {panel === "accept" && (
-        <form action={action} className="grid gap-3 rounded-md border border-sand-300 bg-sand-0 p-4 md:grid-cols-2">
+        <form action={action} onSubmit={keepValues(action)} className="grid gap-3 rounded-md border border-sand-300 bg-sand-0 p-4 md:grid-cols-2">
           {hidden("accept")}
           <Field label={t.lpoNumber}><input name="lpo_number" dir="ltr" className={inputClass} /></Field>
           <div>
@@ -71,14 +71,14 @@ export function QuoteActions({ lang, t, rfqId, quotationId, canDecide, approvalR
         </form>
       )}
       {panel === "revision" && (
-        <form action={action} className="space-y-3 rounded-md border border-sand-300 bg-sand-0 p-4">
+        <form action={action} onSubmit={keepValues(action)} className="space-y-3 rounded-md border border-sand-300 bg-sand-0 p-4">
           {hidden("revision")}
           <Field label={t.reviseNote} error={state.fieldErrors?.note?.[0]}><textarea name="note" required rows={3} className={inputClass} /></Field>
           <SubmitButton pending={pending}>{t.sendRevision}</SubmitButton>
         </form>
       )}
       {panel === "reject" && (
-        <form action={action} className="space-y-3 rounded-md border border-sand-300 bg-sand-0 p-4">
+        <form action={action} onSubmit={keepValues(action)} className="space-y-3 rounded-md border border-sand-300 bg-sand-0 p-4">
           {hidden("reject")}
           <Field label={t.rejectReason}><input name="reason" className={inputClass} /></Field>
           <button disabled={pending} className="rounded-sm bg-danger px-5 py-2.5 font-bold text-white disabled:opacity-60">{t.confirmReject}</button>

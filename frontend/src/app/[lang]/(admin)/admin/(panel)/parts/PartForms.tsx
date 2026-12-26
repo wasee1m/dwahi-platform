@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import { Field, inputClass, keepValues, Notice, SubmitButton } from "@/components/forms";
 import type { AppDictionary } from "@/i18n/get-dictionary";
 import type { AdminState } from "../../actions";
-import { adjustStock, importStep, receiveStock, savePart, type ImportState } from "../catalog-actions";
+import { adjustStock, importStep, receiveStock, savePart, type ImportState, type Media } from "../catalog-actions";
 import { listSep } from "@/lib/format";
 
 // A-04: القطعة وأرقامها البديلة وتوافقها، وتسوية المخزون، والاستلام، والاستيراد (FR-PRT-04، US-37)
@@ -15,7 +15,7 @@ export type Part = {
   id: string; brand_id: string; part_number: string; name_ar: string; name_en: string; description_ar: string | null; description_en: string | null;
   category: string | null; unit: "piece" | "set" | "liter" | "meter" | "kg"; is_returnable: boolean; warranty_months: number | null; is_active: boolean;
   price: string; vat_rate: string; weight_kg: string | null; brand: string;
-  alternatives: { number: string; brand: string | null }[]; compatible_models: { id: string; name: string }[];
+  media: Media[]; alternatives: { number: string; brand: string | null }[]; compatible_models: { id: string; name: string }[];
   stock: { location_id: string; location: string; on_hand: string; reserved: string }[];
   movements: { qty_delta: string; reason: keyof T["reasons"]; note: string | null; location: string; by: string | null; at: string }[];
 };

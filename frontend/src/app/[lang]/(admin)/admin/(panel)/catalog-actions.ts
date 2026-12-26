@@ -75,11 +75,13 @@ export async function uploadPhoto(form: FormData): Promise<{ ok: true; media: Me
   return { ok: true, media: { id: r.data.id, url: r.data.url } };
 }
 
-export async function saveMedia(locale: string, listingId: string, ids: string[]): Promise<AdminState> {
+/** صور معروض أو قطعة بترتيبها */
+export async function saveMedia(locale: string, area: "equipment" | "parts", targetId: string, ids: string[]): Promise<AdminState> {
   const l: Locale = hasLocale(locale) ? locale : "ar";
-  const r = await authed("admin", l, `/admin/equipment/${encodeURIComponent(listingId)}/media`, { method: "PUT", body: { attachment_ids: ids } });
+  const path = area === "parts" ? "parts" : "equipment";
+  const r = await authed("admin", l, `/admin/${path}/${encodeURIComponent(targetId)}/media`, { method: "PUT", body: { attachment_ids: ids } });
   if (!r.ok) return fail(r.error);
-  changed(l, "equipment");
+  changed(l, path);
   return { ok: true };
 }
 

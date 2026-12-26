@@ -5,6 +5,8 @@ use App\Modules\Catalog\Models\EquipmentModel;
 use App\Modules\Parts\Models\Part;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 // A-04 (FR-PRT-04، US-37)
 
@@ -31,6 +33,25 @@ it('lets parts staff add a part with alternatives and compatible models', functi
 
     // يظهر في البحث العام بالرقم البديل
     $this->getJson(api().'/parts/search?q=SMP-6140')->assertOk()->assertJsonPath('data.0.part_number', '6754-71-6140');
+});
+
+it('lets parts staff order and remove part photos, and shows them publicly', function () {
+    Storage::fake('public');
+    $t = staffToken($this, 'parts_staff');
+    $part = Part::query()->where('part_number', '600-211-1340')->firstOrFail();
+    $upload = fn (string $name) => $this->withToken($t)->post(api().'/admin/uploads', ['file' => UploadedFile::fake()->image($name)], ['Accept' => 'application/json'])
+        ->assertCreated()->json('data');
+    [$a, $b] = [$upload('a.jpg'), $upload('b.jpg')];
+    $save = fn (array $ids) => $this->withToken($t)->putJson(api()."/admin/parts/{$part->id}/media", ['attachment_ids' => $ids]);
+
+    $save([$b['id'], $a['id']])->assertOk()->assertJsonPath('data.media.0.id', $b['id'])->assertJsonPath('data.media.1.id', $a['id']);
+    $this->getJson(api().'/parts/search?q=600-211-1340')->assertOk()->assertJsonPath('data.0.cover_image_url', $b['url']);
+
+    $save([$a['id']])->assertOk()->assertJsonCount(1, 'data.media')->assertJsonPath('data.media.0.id', $a['id']);
+    $save([])->assertOk()->assertJsonCount(0, 'data.media');
+    $save([(string) Str::uuid()])->assertStatus(422);
+
+    asUser($this, staffToken($this, 'sales'))->putJson(api()."/admin/parts/{$part->id}/media", ['attachment_ids' => []])->assertForbidden();
 });
 
 it('receives stock and adjusts it only with a reason, in the ledger and audit (US-37)', function () {

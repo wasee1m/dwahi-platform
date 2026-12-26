@@ -46,7 +46,7 @@ async function Editor({ params, searchParams }: { params: Props["params"]; searc
       </div>
       {sp.created && <Notice tone="success">{t.admin.common.saved}</Notice>}
       <StatusPanel key={listing.status} lang={lang} t={e} listing={listing} />
-      <PhotoManager lang={lang} t={e} c={t.admin.common} listingId={listing.id} initial={listing.media} />
+      <PhotoManager lang={lang} t={e} c={t.admin.common} area="equipment" targetId={listing.id} initial={listing.media} />
       <EquipmentForm lang={lang} t={e} c={t.admin.common} listing={listing} models={models} branches={branches} />
     </>
   );

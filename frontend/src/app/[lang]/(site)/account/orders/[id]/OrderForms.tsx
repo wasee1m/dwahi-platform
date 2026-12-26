@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Field, inputClass, Notice } from "@/components/forms";
+import { Field, inputClass, keepValues, Notice } from "@/components/forms";
 import type { AppDictionary } from "@/i18n/get-dictionary";
 import type { OrderLine } from "@/lib/order-types";
 import { uploadPrivate } from "../../quotes/actions";
@@ -58,7 +58,7 @@ export function ReturnForm({ lang, t, order, items, until }: { lang: string; t: 
     <section className="rounded-md border border-sand-300 bg-sand-0 p-5">
       <h2 className="text-lg">{t.returnTitle}</h2>
       <p className="mt-1 text-sm text-ink-muted">{t.returnUntil.replace("{date}", until)}</p>
-      <form action={action} className="mt-4 space-y-4">
+      <form action={action} onSubmit={keepValues(action)} className="mt-4 space-y-4">
         <input type="hidden" name="lang" value={lang} />
         <input type="hidden" name="order" value={order} />
         <input type="hidden" name="op" value="return" />

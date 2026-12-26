@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Notice } from "@/components/forms";
+import { keepValues, Notice } from "@/components/forms";
 import type { AppDictionary } from "@/i18n/get-dictionary";
 import { reviewService, type ServiceState } from "../../service-actions";
 
@@ -29,7 +29,7 @@ export function ReviewForm({ lang, t, id, until }: { lang: string; t: T; id: str
   if (state.ok) return <Notice tone="success">{t.thanks}</Notice>;
   const message = state.error ? Object.values(state.fieldErrors ?? {}).flat()[0] ?? state.error.message : null;
   return (
-    <form action={action} className="space-y-3 rounded-md border-2 border-sun bg-sand-0 p-5">
+    <form action={action} onSubmit={keepValues(action)} className="space-y-3 rounded-md border-2 border-sun bg-sand-0 p-5">
       <input type="hidden" name="lang" value={lang} />
       <input type="hidden" name="id" value={id} />
       <h2 className="text-lg">{t.rateTitle}{until && <span className="text-sm font-normal text-ink-muted"> · {t.rateUntil} <span className="num">{until.slice(0, 10)}</span></span>}</h2>

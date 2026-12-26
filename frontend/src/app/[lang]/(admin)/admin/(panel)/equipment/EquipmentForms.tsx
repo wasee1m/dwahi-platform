@@ -142,8 +142,8 @@ export function EquipmentForm({ lang, t, c, listing, models, branches }: {
   );
 }
 
-/** الصور: رفع واحدة تلو الأخرى، ثم ترتيب وحذف، ثم حفظ الترتيب. الأولى غلاف. */
-export function PhotoManager({ lang, t, c, listingId, initial }: { lang: string; t: T; c: C; listingId: string; initial: Media[] }) {
+/** صور معروض أو قطعة: رفع واحدة تلو الأخرى، ثم ترتيب وحذف، ثم حفظ الترتيب. الأولى غلاف. */
+export function PhotoManager({ lang, t, c, area, targetId, initial }: { lang: string; t: T; c: C; area: "equipment" | "parts"; targetId: string; initial: Media[] }) {
   const [media, setMedia] = useState(initial);
   const [errors, setErrors] = useState<string[]>([]);
   const [uploading, setUploading] = useState(false);
@@ -200,7 +200,7 @@ export function PhotoManager({ lang, t, c, listingId, initial }: { lang: string;
         ))}
       </ol>
       <div className="flex items-center gap-3">
-        <button type="button" disabled={saving || uploading} onClick={() => startSave(async () => setState(await saveMedia(lang, listingId, media.map((m) => m.id))))}
+        <button type="button" disabled={saving || uploading} onClick={() => startSave(async () => setState(await saveMedia(lang, area, targetId, media.map((m) => m.id))))}
           className="rounded-sm bg-sun px-5 py-2.5 font-bold text-on-sun hover:bg-sun-deep disabled:opacity-60">{t.savePhotos}</button>
         {state.ok && <span className="text-sm font-semibold text-success">{c.saved}</span>}
         {state.error && <span className="text-sm text-danger">{state.error.message}</span>}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Field, inputClass, Notice, SubmitButton } from "@/components/forms";
+import { Field, inputClass, keepValues, Notice, SubmitButton } from "@/components/forms";
 import type { AppDictionary } from "@/i18n/get-dictionary";
 import { completeOnboarding, type ActionState } from "../account/actions";
 
@@ -12,7 +12,7 @@ export function OnboardingForm({ lang, t, legal }: { lang: string; t: AppDiction
   const err = (k: string) => state.fieldErrors?.[k]?.[0];
 
   return (
-    <form action={action} className="space-y-5" noValidate>
+    <form action={action} onSubmit={keepValues(action)} className="space-y-5" noValidate>
       <input type="hidden" name="lang" value={lang} />
       {state.error && !state.fieldErrors && <Notice tone="danger">{state.error.message}</Notice>}
       <Field label={t.fullName} error={err("full_name")}>

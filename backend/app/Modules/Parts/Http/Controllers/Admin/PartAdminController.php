@@ -6,6 +6,7 @@ use App\Modules\Parts\Models\Part;
 use App\Modules\Parts\Models\StockLocation;
 use App\Modules\Parts\Services\StockService;
 use App\Modules\Parts\Support\PartNumber;
+use App\Modules\Platform\Models\Attachment;
 use App\Modules\Platform\Support\Audit;
 use App\Support\Money;
 use App\Support\OffsetCursor;
@@ -88,6 +89,19 @@ class PartAdminController
         if ($before != $after) {
             Audit::record('part.updated', 'part', $part->id, $before, $after);
         }
+
+        return response()->json(['data' => $this->detail($this->find($id))]);
+    }
+
+    /** PUT /admin/parts/{id}/media: صور القطعة بالترتيب، والأولى غلاف */
+    public function media(Request $request, string $id): JsonResponse
+    {
+        $part = $this->find($id);
+        $ids = $request->validate([
+            'attachment_ids' => ['present', 'array', 'max:30'],
+            'attachment_ids.*' => ['uuid', 'distinct', Rule::exists('attachments', 'id')->where('visibility', 'public')],
+        ])['attachment_ids'];
+        $part->media()->sync(collect($ids)->values()->mapWithKeys(fn ($a, $i) => [$a => ['sort_order' => $i]])->all());
 
         return response()->json(['data' => $this->detail($this->find($id))]);
     }
@@ -193,7 +207,7 @@ class PartAdminController
     {
         abort_unless(Str::isUuid($id), 404);
 
-        return Part::query()->with(['brand', 'crossReferences', 'compatibleModels.brand'])->findOrFail($id);
+        return Part::query()->with(['brand', 'media', 'crossReferences', 'compatibleModels.brand'])->findOrFail($id);
     }
 
     private function detail(Part $p): array
@@ -211,6 +225,7 @@ class PartAdminController
             'vat_rate' => $p->vat_rate,
             'weight_kg' => $p->weight_kg,
             'brand' => $p->brand->name,
+            'media' => $p->media->map(fn (Attachment $a) => ['id' => $a->id, 'url' => $a->url()])->values(),
             'alternatives' => $p->crossReferences->map(fn ($x) => ['number' => $x->alt_number, 'brand' => $x->alt_brand])->values(),
             'compatible_models' => $p->compatibleModels->map(fn ($m) => ['id' => $m->id, 'name' => $m->brand->name.' '.$m->model_name])->values(),
             'stock' => $levels->map(fn ($l) => ['location_id' => $l->id, 'location' => $l->name, 'on_hand' => (string) $l->qty_on_hand, 'reserved' => (string) $l->qty_reserved])->values(),

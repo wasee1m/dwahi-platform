@@ -62,7 +62,7 @@ export interface paths {
         };
         get: operations["branchAdmin.index"];
         put?: never;
-        post: operations["modules.platform.admin.branchAdmin.save_236"];
+        post: operations["modules.platform.admin.branchAdmin.save_237"];
         delete?: never;
         options?: never;
         head?: never;
@@ -77,7 +77,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["modules.platform.admin.branchAdmin.save_237"];
+        put: operations["modules.platform.admin.branchAdmin.save_238"];
         post?: never;
         delete?: never;
         options?: never;
@@ -425,7 +425,7 @@ export interface paths {
         };
         get: operations["contentAdmin.pages"];
         put?: never;
-        post: operations["modules.content.admin.contentAdmin.savePage_219"];
+        post: operations["modules.content.admin.contentAdmin.savePage_220"];
         delete?: never;
         options?: never;
         head?: never;
@@ -440,7 +440,7 @@ export interface paths {
             cookie?: never;
         };
         get: operations["contentAdmin.page"];
-        put: operations["modules.content.admin.contentAdmin.savePage_221"];
+        put: operations["modules.content.admin.contentAdmin.savePage_222"];
         post?: never;
         delete?: never;
         options?: never;
@@ -457,7 +457,7 @@ export interface paths {
         };
         get: operations["contentAdmin.faqs"];
         put?: never;
-        post: operations["modules.content.admin.contentAdmin.saveFaq_223"];
+        post: operations["modules.content.admin.contentAdmin.saveFaq_224"];
         delete?: never;
         options?: never;
         head?: never;
@@ -489,7 +489,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["modules.content.admin.contentAdmin.saveFaq_225"];
+        put: operations["modules.content.admin.contentAdmin.saveFaq_226"];
         post?: never;
         delete?: never;
         options?: never;
@@ -506,7 +506,7 @@ export interface paths {
         };
         get: operations["contentAdmin.banners"];
         put?: never;
-        post: operations["modules.content.admin.contentAdmin.saveBanner_227"];
+        post: operations["modules.content.admin.contentAdmin.saveBanner_228"];
         delete?: never;
         options?: never;
         head?: never;
@@ -521,7 +521,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["modules.content.admin.contentAdmin.saveBanner_228"];
+        put: operations["modules.content.admin.contentAdmin.saveBanner_229"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1949,6 +1949,23 @@ export interface paths {
         get: operations["partAdmin.show"];
         /** PUT: النموذج يرسل كل الحقول، والأرقام البديلة والتوافق تُستبدل */
         put: operations["partAdmin.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/parts/{id}/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** PUT /admin/parts/{id}/media: صور القطعة بالترتيب، والأولى غلاف */
+        put: operations["partAdmin.media"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3969,7 +3986,7 @@ export interface operations {
             };
         };
     };
-    "modules.platform.admin.branchAdmin.save_236": {
+    "modules.platform.admin.branchAdmin.save_237": {
         parameters: {
             query?: never;
             header?: never;
@@ -4025,7 +4042,7 @@ export interface operations {
             };
         };
     };
-    "modules.platform.admin.branchAdmin.save_237": {
+    "modules.platform.admin.branchAdmin.save_238": {
         parameters: {
             query?: never;
             header?: never;
@@ -5573,7 +5590,7 @@ export interface operations {
             };
         };
     };
-    "modules.content.admin.contentAdmin.savePage_219": {
+    "modules.content.admin.contentAdmin.savePage_220": {
         parameters: {
             query?: never;
             header?: never;
@@ -5674,7 +5691,7 @@ export interface operations {
             };
         };
     };
-    "modules.content.admin.contentAdmin.savePage_221": {
+    "modules.content.admin.contentAdmin.savePage_222": {
         parameters: {
             query?: never;
             header?: never;
@@ -5762,7 +5779,7 @@ export interface operations {
             };
         };
     };
-    "modules.content.admin.contentAdmin.saveFaq_223": {
+    "modules.content.admin.contentAdmin.saveFaq_224": {
         parameters: {
             query?: never;
             header?: never;
@@ -5851,7 +5868,7 @@ export interface operations {
             };
         };
     };
-    "modules.content.admin.contentAdmin.saveFaq_225": {
+    "modules.content.admin.contentAdmin.saveFaq_226": {
         parameters: {
             query?: never;
             header?: never;
@@ -5952,7 +5969,7 @@ export interface operations {
             };
         };
     };
-    "modules.content.admin.contentAdmin.saveBanner_227": {
+    "modules.content.admin.contentAdmin.saveBanner_228": {
         parameters: {
             query?: never;
             header?: never;
@@ -6006,7 +6023,7 @@ export interface operations {
             };
         };
     };
-    "modules.content.admin.contentAdmin.saveBanner_228": {
+    "modules.content.admin.contentAdmin.saveBanner_229": {
         parameters: {
             query?: never;
             header?: never;
@@ -13008,6 +13025,10 @@ export interface operations {
                             vat_rate: string;
                             weight_kg: string | null;
                             brand: string;
+                            media: {
+                                id: string;
+                                url: null;
+                            }[];
                             alternatives: {
                                 number: string;
                                 brand: string | null;
@@ -13085,6 +13106,10 @@ export interface operations {
                             vat_rate: string;
                             weight_kg: string | null;
                             brand: string;
+                            media: {
+                                id: string;
+                                url: null;
+                            }[];
                             alternatives: {
                                 number: string;
                                 brand: string | null;
@@ -13162,6 +13187,10 @@ export interface operations {
                             vat_rate: string;
                             weight_kg: string | null;
                             brand: string;
+                            media: {
+                                id: string;
+                                url: null;
+                            }[];
                             alternatives: {
                                 number: string;
                                 brand: string | null;
@@ -13190,6 +13219,94 @@ export interface operations {
             };
             401: components["responses"]["AuthenticationException"];
             403: components["responses"]["AuthorizationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "partAdmin.media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    attachment_ids: string[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            brand_id: string;
+                            part_number: string;
+                            part_number_normalized: string | null;
+                            name_ar: string;
+                            name_en: string;
+                            description_ar: string | null;
+                            description_en: string | null;
+                            category: string | null;
+                            unit: string;
+                            is_returnable: boolean;
+                            warranty_months: number | null;
+                            is_active: boolean;
+                            price: string;
+                            vat_rate: string;
+                            weight_kg: string | null;
+                            brand: string;
+                            media: {
+                                id: string;
+                                url: null;
+                            }[];
+                            alternatives: {
+                                number: string;
+                                brand: string | null;
+                            }[];
+                            compatible_models: {
+                                id: string;
+                                name: string;
+                            }[];
+                            stock: {
+                                location_id: string;
+                                location: string;
+                                on_hand: string;
+                                reserved: string;
+                            }[];
+                            movements: {
+                                qty_delta: string;
+                                reason: string;
+                                note: string;
+                                location: string;
+                                by: string;
+                                at: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
             /** @description Too many requests */
             429: {
                 headers: {
@@ -13334,6 +13451,10 @@ export interface operations {
                             vat_rate: string;
                             weight_kg: string | null;
                             brand: string;
+                            media: {
+                                id: string;
+                                url: null;
+                            }[];
                             alternatives: {
                                 number: string;
                                 brand: string | null;
@@ -18861,6 +18982,18 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: unknown[];
+                    } | {
+                        data: {
+                            /** @constant */
+                            token_type: "Bearer";
+                            access_token: string;
+                            access_expires_at: string;
+                            refresh_token: string;
+                            refresh_expires_at: string;
+                            session_id: string;
+                            user: components["schemas"]["MeResource"];
+                            two_factor_skipped: boolean;
+                        };
                     };
                 };
             };

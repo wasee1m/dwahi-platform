@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { Field, inputClass, Notice, SubmitButton } from "@/components/forms";
+import { Field, inputClass, keepValues, Notice, SubmitButton } from "@/components/forms";
 import type { AppDictionary } from "@/i18n/get-dictionary";
 import type { Me } from "@/lib/auth/client";
 import { changePhone, setPassword, updateProfile, type ActionState } from "../actions";
@@ -13,7 +13,7 @@ export function PersonalForm({ lang, t, me }: { lang: string; t: T; me: Me }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(updateProfile, {});
   const err = (k: string) => state.fieldErrors?.[k]?.[0];
   return (
-    <form action={action} className={`${card} grid gap-4 sm:grid-cols-2`}>
+    <form action={action} onSubmit={keepValues(action)} className={`${card} grid gap-4 sm:grid-cols-2`}>
       <input type="hidden" name="lang" value={lang} />
       <h2 className="text-lg sm:col-span-2">{t.personal}</h2>
       <Field label={t.fullName} error={err("full_name")}><input name="full_name" defaultValue={me.full_name} required className={inputClass} /></Field>
@@ -37,7 +37,7 @@ export function PhoneForm({ lang, t, me, codeLabel }: { lang: string; t: T; me: 
   const verifying = state.step === "verify";
   const message = state.error?.code === "PHONE_TAKEN" ? t.phoneTaken : state.error?.message;
   return (
-    <form action={action} className={`${card} space-y-4`}>
+    <form action={action} onSubmit={keepValues(action)} className={`${card} space-y-4`}>
       <input type="hidden" name="lang" value={lang} />
       <input type="hidden" name="step" value={verifying ? "verify" : "request"} />
       <h2 className="text-lg">{t.phoneTitle}</h2>

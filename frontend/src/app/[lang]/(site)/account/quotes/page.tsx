@@ -36,9 +36,17 @@ async function List({ lang, t, searchParams }: { lang: Locale; t: AppDictionary;
   const sp = await searchParams;
   const tab: Tab = TABS.includes(sp.tab as Tab) ? (sp.tab as Tab) : "awaiting";
   const account = await selectedAccount(await currentUser("customer", lang));
-  const res = await authed<RfqRow[]>("customer", lang, `/me/rfqs?tab=${tab}&${account.query}`);
-  const rows = res.ok ? res.data : [];
-  const counts = (res.ok ? res.meta.counts : {}) as Partial<Record<Tab, number>>;
+  // ما ينتظر ردك من كل الحسابات، كلوحة العميل: محدد الحساب لا يخفي عرضاً له مهلة. بقية التبويبات للحساب المحدد.
+  const [res, all] = await Promise.all([
+    authed<RfqRow[]>("customer", lang, `/me/rfqs?tab=${tab}&${account.query}`),
+    account.query ? authed<RfqRow[]>("customer", lang, "/me/rfqs?tab=awaiting") : null,
+  ]);
+  const list = tab === "awaiting" && all ? all : res;
+  const rows = list.ok ? list.data : [];
+  const counts = {
+    ...((res.ok ? res.meta.counts : {}) as Partial<Record<Tab, number>>),
+    ...(all?.ok ? { awaiting: (all.meta.counts as Partial<Record<Tab, number>>).awaiting } : {}),
+  };
   const q = t.quotes;
   const date = new Intl.DateTimeFormat(intlLocale(lang), { dateStyle: "medium", timeZone: "Asia/Muscat" });
 
@@ -63,7 +71,7 @@ async function List({ lang, t, searchParams }: { lang: Locale; t: AppDictionary;
                     <div className="min-w-0">
                       <p className="font-bold"><span className="num" dir="ltr">{r.number}</span> · {q.types[r.type]}</p>
                       <p className="mt-1 truncate text-sm text-ink-muted">{r.summary.join(listSep(lang))}</p>
-                      <p className="mt-1 text-xs text-ink-muted">{date.format(new Date(r.created_at))}</p>
+                      <p className="mt-1 text-xs text-ink-muted">{date.format(new Date(r.created_at))}{r.account && ` · ${r.account.name}`}</p>
                     </div>
                     <div className="text-end">
                       <p className="font-semibold" style={{ color: RFQ_COLOR[r.status] }}>{q.rfqStatuses[r.status]}</p>

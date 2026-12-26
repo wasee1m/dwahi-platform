@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui";
 import { hasLocale, intlLocale } from "@/i18n/config";
 import { getAppDictionary } from "@/i18n/get-dictionary";
 import { authed, currentUser } from "@/lib/auth/client";
+import { PhotoManager } from "../../equipment/EquipmentForms";
 import { partOptions } from "../options";
 import { AdjustForm, PartForm, type Part } from "../PartForms";
 
@@ -76,6 +77,7 @@ async function Editor({ params, searchParams }: { params: Props["params"]; searc
         </details>
       </section>
 
+      <PhotoManager lang={lang} t={t.admin.equipment} c={t.admin.common} area="parts" targetId={part.id} initial={part.media} />
       <PartForm lang={lang} t={p} c={t.admin.common} part={part} brands={brands} models={models} />
     </>
   );

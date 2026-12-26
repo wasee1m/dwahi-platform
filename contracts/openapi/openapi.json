@@ -1050,7 +1050,7 @@
                 }
             },
             "post": {
-                "operationId": "modules.platform.admin.branchAdmin.save_236",
+                "operationId": "modules.platform.admin.branchAdmin.save_237",
                 "tags": [
                     "BranchAdmin"
                 ],
@@ -1216,7 +1216,7 @@
         },
         "/v1/admin/branches/{id}": {
             "put": {
-                "operationId": "modules.platform.admin.branchAdmin.save_237",
+                "operationId": "modules.platform.admin.branchAdmin.save_238",
                 "tags": [
                     "BranchAdmin"
                 ],
@@ -5426,7 +5426,7 @@
                 }
             },
             "post": {
-                "operationId": "modules.content.admin.contentAdmin.savePage_219",
+                "operationId": "modules.content.admin.contentAdmin.savePage_220",
                 "tags": [
                     "ContentAdmin"
                 ],
@@ -5681,7 +5681,7 @@
                 }
             },
             "put": {
-                "operationId": "modules.content.admin.contentAdmin.savePage_221",
+                "operationId": "modules.content.admin.contentAdmin.savePage_222",
                 "tags": [
                     "ContentAdmin"
                 ],
@@ -5876,7 +5876,7 @@
                 }
             },
             "post": {
-                "operationId": "modules.content.admin.contentAdmin.saveFaq_223",
+                "operationId": "modules.content.admin.contentAdmin.saveFaq_224",
                 "tags": [
                     "ContentAdmin"
                 ],
@@ -6058,7 +6058,7 @@
         },
         "/v1/admin/faqs/{id}": {
             "put": {
-                "operationId": "modules.content.admin.contentAdmin.saveFaq_225",
+                "operationId": "modules.content.admin.contentAdmin.saveFaq_226",
                 "tags": [
                     "ContentAdmin"
                 ],
@@ -6285,7 +6285,7 @@
                 }
             },
             "post": {
-                "operationId": "modules.content.admin.contentAdmin.saveBanner_227",
+                "operationId": "modules.content.admin.contentAdmin.saveBanner_228",
                 "tags": [
                     "ContentAdmin"
                 ],
@@ -6397,7 +6397,7 @@
         },
         "/v1/admin/banners/{id}": {
             "put": {
-                "operationId": "modules.content.admin.contentAdmin.saveBanner_228",
+                "operationId": "modules.content.admin.contentAdmin.saveBanner_229",
                 "tags": [
                     "ContentAdmin"
                 ],
@@ -29847,6 +29847,24 @@
                                                 "brand": {
                                                     "type": "string"
                                                 },
+                                                "media": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "url": {
+                                                                "type": "null"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "url"
+                                                        ]
+                                                    }
+                                                },
                                                 "alternatives": {
                                                     "type": "array",
                                                     "items": {
@@ -29965,6 +29983,7 @@
                                                 "vat_rate",
                                                 "weight_kg",
                                                 "brand",
+                                                "media",
                                                 "alternatives",
                                                 "compatible_models",
                                                 "stock",
@@ -30103,6 +30122,24 @@
                                                 "brand": {
                                                     "type": "string"
                                                 },
+                                                "media": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "url": {
+                                                                "type": "null"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "url"
+                                                        ]
+                                                    }
+                                                },
                                                 "alternatives": {
                                                     "type": "array",
                                                     "items": {
@@ -30221,6 +30258,7 @@
                                                 "vat_rate",
                                                 "weight_kg",
                                                 "brand",
+                                                "media",
                                                 "alternatives",
                                                 "compatible_models",
                                                 "stock",
@@ -30358,6 +30396,24 @@
                                                 "brand": {
                                                     "type": "string"
                                                 },
+                                                "media": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "url": {
+                                                                "type": "null"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "url"
+                                                        ]
+                                                    }
+                                                },
                                                 "alternatives": {
                                                     "type": "array",
                                                     "items": {
@@ -30476,6 +30532,7 @@
                                                 "vat_rate",
                                                 "weight_kg",
                                                 "brand",
+                                                "media",
                                                 "alternatives",
                                                 "compatible_models",
                                                 "stock",
@@ -30508,6 +30565,309 @@
                                 }
                             }
                         }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/admin/parts/{id}/media": {
+            "put": {
+                "operationId": "partAdmin.media",
+                "summary": "PUT /admin/parts/{id}/media: \u0635\u0648\u0631 \u0627\u0644\u0642\u0637\u0639\u0629 \u0628\u0627\u0644\u062a\u0631\u062a\u064a\u0628\u060c \u0648\u0627\u0644\u0623\u0648\u0644\u0649 \u063a\u0644\u0627\u0641",
+                "tags": [
+                    "PartAdmin"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "attachment_ids": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "format": "uuid"
+                                        },
+                                        "maxItems": 30,
+                                        "uniqueItems": true
+                                    }
+                                },
+                                "required": [
+                                    "attachment_ids"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "brand_id": {
+                                                    "type": "string"
+                                                },
+                                                "part_number": {
+                                                    "type": "string"
+                                                },
+                                                "part_number_normalized": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "name_ar": {
+                                                    "type": "string"
+                                                },
+                                                "name_en": {
+                                                    "type": "string"
+                                                },
+                                                "description_ar": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "description_en": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "category": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "unit": {
+                                                    "type": "string"
+                                                },
+                                                "is_returnable": {
+                                                    "type": "boolean"
+                                                },
+                                                "warranty_months": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "is_active": {
+                                                    "type": "boolean"
+                                                },
+                                                "price": {
+                                                    "type": "string"
+                                                },
+                                                "vat_rate": {
+                                                    "type": "string"
+                                                },
+                                                "weight_kg": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "brand": {
+                                                    "type": "string"
+                                                },
+                                                "media": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "url": {
+                                                                "type": "null"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "url"
+                                                        ]
+                                                    }
+                                                },
+                                                "alternatives": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "number": {
+                                                                "type": "string"
+                                                            },
+                                                            "brand": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "number",
+                                                            "brand"
+                                                        ]
+                                                    }
+                                                },
+                                                "compatible_models": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "name"
+                                                        ]
+                                                    }
+                                                },
+                                                "stock": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "location_id": {
+                                                                "type": "string"
+                                                            },
+                                                            "location": {
+                                                                "type": "string"
+                                                            },
+                                                            "on_hand": {
+                                                                "type": "string"
+                                                            },
+                                                            "reserved": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "location_id",
+                                                            "location",
+                                                            "on_hand",
+                                                            "reserved"
+                                                        ]
+                                                    }
+                                                },
+                                                "movements": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "qty_delta": {
+                                                                "type": "string"
+                                                            },
+                                                            "reason": {
+                                                                "type": "string"
+                                                            },
+                                                            "note": {
+                                                                "type": "string"
+                                                            },
+                                                            "location": {
+                                                                "type": "string"
+                                                            },
+                                                            "by": {
+                                                                "type": "string"
+                                                            },
+                                                            "at": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "qty_delta",
+                                                            "reason",
+                                                            "note",
+                                                            "location",
+                                                            "by",
+                                                            "at"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "brand_id",
+                                                "part_number",
+                                                "part_number_normalized",
+                                                "name_ar",
+                                                "name_en",
+                                                "description_ar",
+                                                "description_en",
+                                                "category",
+                                                "unit",
+                                                "is_returnable",
+                                                "warranty_months",
+                                                "is_active",
+                                                "price",
+                                                "vat_rate",
+                                                "weight_kg",
+                                                "brand",
+                                                "media",
+                                                "alternatives",
+                                                "compatible_models",
+                                                "stock",
+                                                "movements"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
                     },
                     "403": {
                         "$ref": "#/components/responses/AuthorizationException"
@@ -30811,6 +31171,24 @@
                                                 "brand": {
                                                     "type": "string"
                                                 },
+                                                "media": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "url": {
+                                                                "type": "null"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "url"
+                                                        ]
+                                                    }
+                                                },
                                                 "alternatives": {
                                                     "type": "array",
                                                     "items": {
@@ -30929,6 +31307,7 @@
                                                 "vat_rate",
                                                 "weight_kg",
                                                 "brand",
+                                                "media",
                                                 "alternatives",
                                                 "compatible_models",
                                                 "stock",
@@ -49171,15 +49550,67 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "data": {
-                                            "type": "array",
-                                            "items": {}
+                                    "anyOf": [
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "data": {
+                                                    "type": "array",
+                                                    "items": {}
+                                                }
+                                            },
+                                            "required": [
+                                                "data"
+                                            ]
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "data": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "token_type": {
+                                                            "type": "string",
+                                                            "const": "Bearer"
+                                                        },
+                                                        "access_token": {
+                                                            "type": "string"
+                                                        },
+                                                        "access_expires_at": {
+                                                            "type": "string"
+                                                        },
+                                                        "refresh_token": {
+                                                            "type": "string"
+                                                        },
+                                                        "refresh_expires_at": {
+                                                            "type": "string"
+                                                        },
+                                                        "session_id": {
+                                                            "type": "string"
+                                                        },
+                                                        "user": {
+                                                            "$ref": "#/components/schemas/MeResource"
+                                                        },
+                                                        "two_factor_skipped": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "token_type",
+                                                        "access_token",
+                                                        "access_expires_at",
+                                                        "refresh_token",
+                                                        "refresh_expires_at",
+                                                        "session_id",
+                                                        "user",
+                                                        "two_factor_skipped"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "data"
+                                            ]
                                         }
-                                    },
-                                    "required": [
-                                        "data"
                                     ]
                                 }
                             }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
-import { Field, inputClass, Notice, SubmitButton } from "@/components/forms";
+import { Field, inputClass, keepValues, Notice, SubmitButton } from "@/components/forms";
 import type { AppDictionary } from "@/i18n/get-dictionary";
 import { emailLogin, requestCode, resendCode, verifyCode, type FormState } from "./actions";
 import { authErrorMessage } from "./errors";
@@ -12,7 +12,7 @@ type T = AppDictionary["auth"];
 export function PhoneForm({ lang, t, next }: { lang: string; t: T; next?: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(requestCode, {});
   return (
-    <form action={action} className="space-y-5" noValidate>
+    <form action={action} onSubmit={keepValues(action)} className="space-y-5" noValidate>
       <input type="hidden" name="lang" value={lang} />
       {next && <input type="hidden" name="next" value={next} />}
       <Field label={t.phone} hint={t.phoneHint} error={authErrorMessage(state.error, t)}>
@@ -68,7 +68,7 @@ export function EmailForm({ lang, t, next }: { lang: string; t: T; next?: string
   const [state, action, pending] = useActionState<FormState, FormData>(emailLogin, {});
   const error = authErrorMessage(state.error, t);
   return (
-    <form action={action} className="space-y-5" noValidate>
+    <form action={action} onSubmit={keepValues(action)} className="space-y-5" noValidate>
       <input type="hidden" name="lang" value={lang} />
       {next && <input type="hidden" name="next" value={next} />}
       {error && <Notice tone="danger">{error}</Notice>}

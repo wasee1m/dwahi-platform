@@ -372,6 +372,7 @@ Route::prefix('v1')->group(function () {
             Route::post('parts/import/commit', [PartImportController::class, 'commit']);
             Route::get('parts/{id}', [PartAdminController::class, 'show']);
             Route::put('parts/{id}', [PartAdminController::class, 'update']);
+            Route::put('parts/{id}/media', [PartAdminController::class, 'media']);
             Route::get('stock-locations', [PartAdminController::class, 'locations']);
             Route::post('stock/receipts', [PartAdminController::class, 'receive']);
             Route::post('stock/adjustments', [PartAdminController::class, 'adjust']);
