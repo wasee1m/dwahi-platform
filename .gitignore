@@ -1,6 +1,7 @@
 # عام
 # الوثائق تبقى على الجهاز ولا تُرفع للمستودع
 docs/
+oman_heavy_equipment_docs/
 .env
 .DS_Store
 Thumbs.db

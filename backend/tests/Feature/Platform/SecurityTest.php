@@ -77,3 +77,20 @@ it('reports health for external monitoring without secrets (NFR-04, NFR-20)', fu
     Cache::forget('health:scheduler');
     expect($this->getJson(api().'/health')->assertOk()->json('status'))->toBe('degraded');
 });
+
+it('reports a stopped scheduler after five minutes (NFR-20)', function (int $minutes, string $status) {
+    Cache::put('health:scheduler', now()->subMinutes($minutes)->toIso8601ZuluString(), now()->addHour());
+    expect($this->getJson(api().'/health')->assertOk()->json('status'))->toBe($status);
+})->with([[3, 'ok'], [10, 'degraded']]);
+
+it('limits enquiries per visitor behind a trusted proxy only (NFR-09)', function (array $proxies, int $status) {
+    config(['trustedproxy.proxies' => $proxies]);
+    $send = fn (string $ip) => $this->withHeaders(['X-Forwarded-For' => $ip])->postJson(api().'/public/leads', [
+        'name' => 'Sami', 'phone' => '91234567', 'topic' => 'other', 'message' => 'Hello',
+    ]);
+    foreach (range(1, 3) as $i) {
+        $send('203.0.113.10')->assertCreated();
+    }
+    $send('203.0.113.10')->assertStatus(429);
+    $send('203.0.113.20')->assertStatus($status);
+})->with(['trusted' => [['127.0.0.1'], 201], 'untrusted' => [[], 429]]);

@@ -27,8 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ])
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->api(prepend: [AssignTraceId::class, SecurityHeaders::class, SetLocaleFromHeader::class]);
-        // خادم Next.js (والموازن في الإنتاج) يمرر عنوان المستخدم الحقيقي. الثقة بعناوين محددة فقط، لا "*" في الإنتاج
-        $middleware->trustProxies(at: array_filter(explode(',', (string) env('TRUSTED_PROXIES', ''))));
+        // الخوادم الموثوقة (TRUSTED_PROXIES) في config/trustedproxy.php
         $middleware->alias(['ensure.session' => EnsureActiveSession::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

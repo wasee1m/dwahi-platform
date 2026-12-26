@@ -29,8 +29,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    ports:
-      - "127.0.0.1:6379:6379"
+    # بلا منفذ على الجهاز: الخدمات تصل إليه من شبكة Docker، فلا يتعارض مع Redis مشروع آخر على 6379
     volumes:
       - redis-data:/data
 

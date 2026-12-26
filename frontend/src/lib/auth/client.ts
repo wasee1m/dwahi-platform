@@ -24,7 +24,7 @@ const API_URL = process.env.API_URL ?? "http://localhost:8000/api/v1";
  * الـ API يرى خادم Next.js لا المتصفح، فنمرر عنوان المستخدم ومتصفحه، ليظهرا صحيحين في "الأجهزة والجلسات"
  * وسجل التدقيق (US-07، FR-ADM-04). Laravel يثق بهذه الترويسات من الخوادم الموثوقة فقط (TRUSTED_PROXIES).
  */
-async function clientHeaders(): Promise<Record<string, string>> {
+export async function clientHeaders(): Promise<Record<string, string>> {
   try {
     const h = await headers();
     const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? h.get("x-real-ip");

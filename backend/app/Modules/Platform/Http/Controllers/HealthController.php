@@ -3,6 +3,7 @@
 namespace App\Modules\Platform\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
@@ -51,7 +52,8 @@ class HealthController
         });
         $time('scheduler', function () {
             $beat = Cache::get(self::HEARTBEAT);
-            if (! $beat || now()->diffInMinutes($beat) > 5) {
+            // من النبضة إلى الآن: الفرق في Carbon 3 موقّع، والعكس سالب دائماً
+            if (! $beat || Carbon::parse($beat)->diffInMinutes(now()) > 5) {
                 throw new \RuntimeException('stale');
             }
 

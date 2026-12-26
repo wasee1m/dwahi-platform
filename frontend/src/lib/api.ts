@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import type { Locale } from "@/i18n/config";
+import { clientHeaders } from "./auth/client";
 import type {
   Banner, Branch, Brand, ContentPage, EquipmentCard, EquipmentDetail, Facets, Faq, Page, PartCard, PartDetail,
 } from "./types";
@@ -115,10 +116,11 @@ export async function listBanners(locale: Locale, placement: string) {
 }
 
 // الكتابة: نموذج الاستفسار (FR-CMS-05). يُستدعى من Server Action فقط، فلا يظهر عنوان الـ API للمتصفح.
+// عنوان الزائر يُمرَّر لأن حد الإرسال (NFR-09) لكل عنوان، وإلا تقاسمه كل الزوار.
 export async function postLead(locale: Locale, body: Record<string, string>) {
   const res = await fetch(`${API_URL}/public/leads`, {
     method: "POST",
-    headers: { Accept: "application/json", "Content-Type": "application/json", "Accept-Language": locale },
+    headers: { ...(await clientHeaders()), Accept: "application/json", "Content-Type": "application/json", "Accept-Language": locale },
     body: JSON.stringify(body),
     cache: "no-store",
   });
