@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { EquipmentCard } from "@/components/EquipmentCard";
+import { Photo } from "@/components/Photo";
 import { ButtonLink, CardGridSkeleton, Container } from "@/components/ui";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/get-dictionary";
@@ -31,17 +32,20 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <button className="rounded-sm bg-sun px-6 py-3 font-bold text-on-sun hover:bg-sun-deep">{t.searchButton}</button>
             </form>
           </div>
-          <div className="grid grid-cols-3 gap-3 text-center">
-            {[
-              ["+30", t.yearsLabel],
-              ["20", t.techniciansLabel],
-              ["1", t.workshopLabel],
-            ].map(([value, label]) => (
-              <div key={label} className="rounded-md border border-sand-300 bg-sand-100 p-4">
-                <p className="num font-display text-3xl font-extrabold text-sun-text">{value}</p>
-                <p className="mt-1 text-xs text-ink-muted">{label}</p>
-              </div>
-            ))}
+          <div className="space-y-3">
+            <Photo name="hero-loader" alt={t.heroPhoto} priority className="aspect-[16/9] rounded-md" sizes="(min-width: 1152px) 500px, (min-width: 768px) 45vw, 100vw" />
+            <div className="grid grid-cols-3 gap-3 text-center">
+              {[
+                ["+30", t.yearsLabel],
+                ["20", t.techniciansLabel],
+                ["1", t.workshopLabel],
+              ].map(([value, label]) => (
+                <div key={label} className="rounded-md border border-sand-300 bg-sand-100 p-4">
+                  <p className="num font-display text-3xl font-extrabold text-sun-text">{value}</p>
+                  <p className="mt-1 text-xs text-ink-muted">{label}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </Container>
       </section>
@@ -50,14 +54,17 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <h2 className="text-2xl">{t.activities}</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {[
-            { href: "/equipment", title: t.browseEquipment, text: t.browseEquipmentText },
-            { href: "/parts", title: t.findPart, text: t.findPartText },
-            { href: "/services", title: t.requestService, text: t.requestServiceText },
+            { href: "/equipment", photo: "home-equipment", title: t.browseEquipment, text: t.browseEquipmentText },
+            { href: "/parts", photo: "home-parts", title: t.findPart, text: t.findPartText },
+            { href: "/services", photo: "home-service", title: t.requestService, text: t.requestServiceText },
           ].map((a) => (
-            <Link key={a.href} href={`/${lang}${a.href}`} className="group rounded-md border border-sand-300 bg-sand-0 p-6 hover:border-sun">
-              <h3 className="text-lg">{a.title}</h3>
-              <p className="mt-2 text-sm text-ink-muted">{a.text}</p>
-              <span className="mt-4 inline-block text-sun-text group-hover:translate-x-0.5 rtl:rotate-180" aria-hidden="true">→</span>
+            <Link key={a.href} href={`/${lang}${a.href}`} className="group overflow-hidden rounded-md border border-sand-300 bg-sand-0 hover:border-sun">
+              <Photo name={a.photo} className="aspect-[3/2]" sizes="(min-width: 768px) 33vw, 100vw" />
+              <div className="p-6">
+                <h3 className="text-lg">{a.title}</h3>
+                <p className="mt-2 text-sm text-ink-muted">{a.text}</p>
+                <span className="mt-4 inline-block text-sun-text group-hover:translate-x-0.5 rtl:rotate-180" aria-hidden="true">→</span>
+              </div>
             </Link>
           ))}
         </div>

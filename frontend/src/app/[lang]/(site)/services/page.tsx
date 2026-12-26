@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Photo } from "@/components/Photo";
 import { Container, PageHeader } from "@/components/ui";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/get-dictionary";
@@ -8,6 +9,9 @@ import { listBranches } from "@/lib/api";
 import { formatPhone, telLink, whatsappLink } from "@/lib/format";
 import { safe } from "@/lib/safe";
 import { alternates } from "@/lib/seo";
+
+// بترتيب services.list في ملفي الترجمة
+const SERVICE_PHOTOS = ["service-diesel", "service-hydraulics", "service-transmission", "service-tipper", "service-breaker", "service-diagnostics"];
 
 // W-06 خدمات الصيانة (FR-CMS-01): في الورشة فقط. طلب الصيانة من الموقع يأتي مع S7.
 export async function generateMetadata({ params }: PageProps<"/[lang]/services">): Promise<Metadata> {
@@ -28,10 +32,13 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
       <PageHeader title={t.title}>{t.intro}</PageHeader>
       <Container className="py-10">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {t.list.map((s) => (
-            <li key={s.title} className="rounded-md border border-sand-300 bg-sand-0 p-6">
-              <h2 className="text-lg">{s.title}</h2>
-              <p className="mt-2 text-sm text-ink-muted">{s.text}</p>
+          {t.list.map((s, i) => (
+            <li key={s.title} className="overflow-hidden rounded-md border border-sand-300 bg-sand-0">
+              {SERVICE_PHOTOS[i] && <Photo name={SERVICE_PHOTOS[i]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />}
+              <div className="p-6">
+                <h2 className="text-lg">{s.title}</h2>
+                <p className="mt-2 text-sm text-ink-muted">{s.text}</p>
+              </div>
             </li>
           ))}
         </ul>

@@ -20,6 +20,7 @@
   },
   "home": {
     "heroTitle": "Heavy equipment, parts and repairs from a workshop that knows your machine",
+    "heroPhoto": "Wheel loader on a transport trailer",
     "heroText": "Since 1995 we have repaired diesel engines, hydraulics and transmissions for every kind of machine, and sold new and used equipment and parts.",
     "searchPlaceholder": "Search equipment, or type a part number",
     "searchEquipment": "Equipment",
@@ -147,6 +148,15 @@
     "directions": "Directions",
     "days": { "sun": "Sunday", "mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday", "sat": "Saturday" },
     "closed": "Closed"
+  },
+  "gallery": {
+    "title": "From our workshop",
+    "captions": {
+      "work-3306": "Caterpillar 3306 engine after service",
+      "work-125e": "Komatsu 125E engine overhaul",
+      "work-wa320-housing": "Cracked WA320 wheel loader transmission housing, repaired",
+      "work-wa320-parts": "WA320 transmission stripped down in the workshop"
+    }
   },
   "owner": {
     "label": "Company owner",
