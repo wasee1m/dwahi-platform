@@ -6,6 +6,7 @@ use App\Modules\Catalog\Models\Brand;
 use App\Modules\Content\Models\Banner;
 use App\Modules\Content\Models\Faq;
 use App\Modules\Content\Models\Page;
+use App\Modules\Content\Support\SiteContent;
 use App\Modules\Platform\Models\Branch;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -25,6 +26,23 @@ class PublicContentController
             'seo_title' => $page->localized('seo_title'),
             'seo_description' => $page->localized('seo_description'),
             'updated_at' => $page->updated_at?->toIso8601ZuluString(),
+        ]]);
+    }
+
+    /** تعديلات الأدمن على نصوص الموقع وصوره. ما لا يظهر هنا يعرضه الموقع بنصه وصورته الأصليين */
+    public function siteContent(): JsonResponse
+    {
+        $stored = SiteContent::stored();
+        $files = SiteContent::attachments($stored['photos']);
+        $locale = app()->getLocale() === 'en' ? 'en' : 'ar';
+
+        return response()->json(['data' => [
+            'texts' => collect($stored['texts'])->map(fn (array $t, string $key) => ['key' => $key, 'text' => $t[$locale]])->values(),
+            'photos' => collect($stored['photos'])->map(fn (array $p, string $slot) => [
+                'slot' => $slot,
+                'url' => $p['id'] ? $files->get($p['id'])?->url() : null,
+                'hidden' => $p['hidden'],
+            ])->values(),
         ]]);
     }
 

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -53,6 +54,9 @@ async function CartBody({ lang, t }: { lang: Locale; t: AppDictionary }) {
         <ul className="divide-y divide-sand-300 rounded-md border border-sand-300 bg-sand-0">
           {cart.items.map((i) => (
             <li key={i.part.id} className="flex flex-wrap items-start justify-between gap-4 p-4">
+              <div className="relative size-16 shrink-0 overflow-hidden rounded-sm bg-sand-200">
+                {i.part.cover_image_url ? <Image src={i.part.cover_image_url} alt={i.part.name ?? i.part.part_number} fill sizes="64px" className="object-cover" /> : null}
+              </div>
               <div className="min-w-0 flex-1">
                 <p className="font-bold"><span className="num" dir="ltr">{i.part.part_number}</span> · {i.part.brand}</p>
                 <p className="text-sm">{i.part.name}</p>

@@ -14,6 +14,7 @@ use App\Modules\Catalog\Http\Controllers\EquipmentController;
 use App\Modules\Catalog\Http\Controllers\ModelLookupController;
 use App\Modules\Content\Http\Controllers\Admin\ContentAdminController;
 use App\Modules\Content\Http\Controllers\Admin\LeadAdminController;
+use App\Modules\Content\Http\Controllers\Admin\SiteContentController;
 use App\Modules\Content\Http\Controllers\LeadController;
 use App\Modules\Content\Http\Controllers\PublicContentController;
 use App\Modules\Identity\Http\Controllers\Admin\CustomerLookupController;
@@ -65,6 +66,7 @@ Route::prefix('v1')->group(function () {
 
         Route::prefix('public')->group(function () {
             Route::get('pages/{slug}', [PublicContentController::class, 'page']);
+            Route::get('site-content', [PublicContentController::class, 'siteContent']);
             Route::get('faqs', [PublicContentController::class, 'faqs']);
             Route::get('banners', [PublicContentController::class, 'banners']);
             Route::get('branches', [PublicContentController::class, 'branches']);
@@ -391,6 +393,8 @@ Route::prefix('v1')->group(function () {
             Route::get('banners', [ContentAdminController::class, 'banners']);
             Route::post('banners', [ContentAdminController::class, 'saveBanner']);
             Route::put('banners/{id}', [ContentAdminController::class, 'saveBanner']);
+            Route::get('site-content', [SiteContentController::class, 'show']);
+            Route::put('site-content', [SiteContentController::class, 'update']);
         });
 
         // A-15: الاستفسارات (مبيعات، منسق، مدير)

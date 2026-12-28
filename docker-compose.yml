@@ -45,6 +45,8 @@ services:
       - ./backend:/var/www/backend
       # الاعتماديات في Volume داخلي لا في مجلد Windows: قراءتها أسرع بكثير. تُثبَّت بـ composer install داخل الحاوية
       - api-vendor:/var/www/backend/vendor
+      # إعداد PHP من المستودع مباشرة: تغييره يحتاج إعادة تشغيل الحاوية فقط، لا إعادة بناء الصورة
+      - ./infra/docker/api/php.ini:/usr/local/etc/php/conf.d/zz-dwahi.ini:ro
       # عقد OpenAPI المولّد (04 §13)، يقرؤه الويب والتطبيقات لتوليد عملائها
       - ./contracts:/var/www/contracts
     ports:

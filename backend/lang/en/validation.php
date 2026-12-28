@@ -15,6 +15,8 @@ return [
 
     'custom' => [
         'phone' => ['regex' => 'Enter a valid mobile number, such as 9XXX XXXX or with a country code.'],
+        'texts.*.ar' => ['required_with' => 'Write the text in both Arabic and English.'],
+        'texts.*.en' => ['required_with' => 'Write the text in both Arabic and English.'],
     ],
 
     'attributes' => [

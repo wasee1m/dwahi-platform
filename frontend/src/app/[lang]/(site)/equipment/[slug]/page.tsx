@@ -106,6 +106,7 @@ async function Detail({ params }: { params: Props["params"] }) {
               ))}
             </ul>
           )}
+          {item.media[0]?.credit && <p className="mt-2 text-xs text-ink-muted">{item.media[0].credit}</p>}
         </div>
 
         <div>

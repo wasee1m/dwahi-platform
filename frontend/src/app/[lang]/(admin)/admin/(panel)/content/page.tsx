@@ -5,14 +5,18 @@ import { Suspense, type ReactNode } from "react";
 import { Notice } from "@/components/forms";
 import { Skeleton } from "@/components/ui";
 import { hasLocale, intlLocale, type Locale } from "@/i18n/config";
-import { getAppDictionary, type AppDictionary } from "@/i18n/get-dictionary";
+import { getAppDictionary, getDictionary, type AppDictionary } from "@/i18n/get-dictionary";
 import { authed, currentUser } from "@/lib/auth/client";
+import { textAt } from "@/lib/site-content";
 import { BannerForm, FaqForm, FaqOrder, type Banner, type Faq } from "./ContentForms";
+import { SiteContentForm, type SitePhoto } from "./SiteContentForm";
+import { SITE_SECTIONS } from "./site-sections";
 
 // A-14 المحتوى (FR-CMS-01، FR-CMS-03، FR-CMS-04، US-42): تبويب في الرابط (?tab=)
 type Props = PageProps<"/[lang]/admin/content">;
 type PageRow = { id: string; slug: string; title_ar: string; title_en: string; status: "draft" | "published"; updated_at: string | null; updated_by: string | null };
-const TABS = ["pages", "faqs", "banners"] as const;
+type SiteDoc = { texts: { key: string; ar: string | null; en: string | null }[]; photos: (SitePhoto & { slot: string })[] };
+const TABS = ["pages", "faqs", "banners", "site"] as const;
 type Tab = (typeof TABS)[number];
 
 const STATE_COLOR = { live: "var(--status-success)", scheduled: "var(--status-progress)", ended: "var(--status-neutral)", inactive: "var(--status-hold)" } as const;
@@ -59,6 +63,7 @@ async function Content({ lang, t, searchParams }: { lang: Locale; t: AppDictiona
     const pages = r.ok ? r.data : [];
     body = (
       <>
+        <p className="text-ink-muted">{s.pagesIntro}</p>
         <Link href={`/${lang}/admin/content/pages/new`} className="inline-block rounded-sm bg-sun px-5 py-2.5 font-bold text-on-sun hover:bg-sun-deep">{s.newPage}</Link>
         <div className="overflow-x-auto rounded-md border border-sand-300 bg-sand-0">
           <table className="w-full min-w-[640px] text-sm">
@@ -82,6 +87,7 @@ async function Content({ lang, t, searchParams }: { lang: Locale; t: AppDictiona
     const faqs = r.ok ? r.data : [];
     body = (
       <>
+        <p className="text-ink-muted">{s.faqsIntro}</p>
         <FaqOrder key={faqs.map((f) => f.id).join()} lang={lang} t={s} c={c} faqs={faqs} />
         <div className="space-y-3">
           <Row title={`+ ${s.newFaq}`}><FaqForm key={`new-${faqs.length}`} lang={lang} t={s} c={c} /></Row>
@@ -93,11 +99,35 @@ async function Content({ lang, t, searchParams }: { lang: Locale; t: AppDictiona
         </div>
       </>
     );
+  } else if (tab === "site") {
+    const [r, ar, en] = await Promise.all([authed<SiteDoc>("admin", lang, "/admin/site-content"), getDictionary("ar"), getDictionary("en")]);
+    if (!r.ok) {
+      body = <Notice tone="danger">{s.siteLoadError}</Notice>; // نموذج فارغ هنا قد يمحو التعديلات عند حفظه
+    } else {
+      const texts = Object.fromEntries(r.data.texts.map((x) => {
+        const [originalAr, originalEn] = [textAt(ar, x.key) ?? "", textAt(en, x.key) ?? ""];
+        return [x.key, { ar: x.ar ?? originalAr, en: x.en ?? originalEn, originalAr, originalEn }];
+      }));
+      const photos = Object.fromEntries(r.data.photos.map((p) => [p.slot, p]));
+      body = (
+        <>
+          <p className="text-ink-muted">{s.siteIntro}</p>
+          <div className="space-y-3">
+            {SITE_SECTIONS.map((x) => (
+              <Row key={x.id} title={s.siteSections[x.id]}>
+                <SiteContentForm lang={lang} t={s} c={c} groups={x.groups} texts={texts} photos={photos} />
+              </Row>
+            ))}
+          </div>
+        </>
+      );
+    }
   } else {
     const r = await authed<Banner[]>("admin", lang, "/admin/banners");
     const banners = r.ok ? r.data : [];
     body = (
       <div className="space-y-3">
+        <p className="text-ink-muted">{s.bannersIntro}</p>
         <Row title={`+ ${s.newBanner}`}><BannerForm key={`new-${banners.length}`} lang={lang} t={s} c={c} /></Row>
         {banners.length === 0 && <p className="p-6 text-center text-ink-muted">{c.empty}</p>}
         {banners.map((b) => (

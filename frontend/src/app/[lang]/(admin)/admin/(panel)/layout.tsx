@@ -25,8 +25,10 @@ export default async function PanelLayout({ children, params }: LayoutProps<"/[l
 }
 
 async function Sidebar({ lang, t }: { lang: Locale; t: AppDictionary }) {
-  const me = await currentUser("admin", lang);
-  const count = await authed<{ unread_count: number }>("admin", lang, "/admin/notifications/count");
+  const [me, count] = await Promise.all([
+    currentUser("admin", lang),
+    authed<{ unread_count: number }>("admin", lang, "/admin/notifications/count"),
+  ]);
   const unread = count.ok ? count.data.unread_count : 0;
   const items: { href: string; label: string; ability: string | string[] | null; badge?: number }[] = [
     { href: "/admin", label: t.admin.nav.home, ability: null },

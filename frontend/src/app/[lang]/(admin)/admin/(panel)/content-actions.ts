@@ -2,7 +2,9 @@
 
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import { getDictionary } from "@/i18n/get-dictionary";
 import { authed } from "@/lib/auth/client";
+import { textAt } from "@/lib/site-content";
 import type { AdminState } from "../actions";
 import { bool, fail, id, lang, muscat, num, opt, str } from "./form-data";
 
@@ -60,6 +62,42 @@ export async function saveBanner(_prev: AdminState, form: FormData): Promise<Adm
     sort_order: num(form, "sort_order") ?? 0, is_active: bool(form, "is_active"),
   }, "banners");
   return r.ok ? { ok: true } : fail(r.error);
+}
+
+/** محتوى الموقع: أسماء الحقول text:<المفتاح>:<اللغة> و photo:<الموضع> و hidden:<الموضع> */
+export async function saveSiteContent(_prev: AdminState, form: FormData): Promise<AdminState> {
+  const l = lang(form);
+  const names = [...form.keys()];
+  const [ar, en] = await Promise.all([getDictionary("ar"), getDictionary("en")]);
+
+  const texts = names.filter((n) => n.startsWith("text:") && n.endsWith(":ar")).map((n) => {
+    const key = n.slice("text:".length, -":ar".length);
+    const text = { ar: str(form, n), en: str(form, `text:${key}:en`) };
+    // المطابق للأصل لا يُحفظ تعديلاً، فيبقى تابعاً للنص الأصلي
+    const original = text.ar === textAt(ar, key) && text.en === textAt(en, key);
+    return { key, ar: original ? null : text.ar || null, en: original ? null : text.en || null };
+  });
+  const photos = names.filter((n) => n.startsWith("photo:")).map((n) => {
+    const slot = n.slice("photo:".length);
+    return { slot, attachment_id: opt(form, n), hidden: bool(form, `hidden:${slot}`) };
+  });
+
+  const r = await authed("admin", l, "/admin/site-content", { method: "PUT", body: { texts, photos } });
+  if (!r.ok) {
+    const state = fail(r.error);
+    if (!state.fieldErrors) return state;
+    // texts.3.en ← حقل المفتاح الرابع بالإنجليزية
+    const fieldErrors = Object.fromEntries(Object.entries(state.fieldErrors).map(([path, messages]) => {
+      const [group, i, field] = path.split(".");
+      if (group === "texts" && texts[Number(i)]) return [`text:${texts[Number(i)].key}:${field === "en" ? "en" : "ar"}`, messages];
+      if (group === "photos" && photos[Number(i)]) return [`photo:${photos[Number(i)].slot}`, messages];
+      return [path, messages];
+    }));
+    return { ...state, fieldErrors };
+  }
+  updateTag("site-content");
+  revalidatePath(`/${l}/admin/content`);
+  return { ok: true };
 }
 
 // ---------- A-15 الاستفسارات ----------

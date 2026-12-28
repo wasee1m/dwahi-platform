@@ -5,8 +5,8 @@ import { fontVariables } from "../../fonts";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { dirOf, hasLocale, locales } from "@/i18n/config";
-import { getDictionary } from "@/i18n/get-dictionary";
 import { alternates, siteUrl } from "@/lib/seo";
+import { siteDictionary } from "@/lib/site-content";
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -15,7 +15,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const dict = await getDictionary(lang);
+  const dict = await siteDictionary(lang);
   return {
     metadataBase: new URL(siteUrl),
     title: { default: `${dict.meta.siteName} | ${dict.meta.tagline}`, template: `%s | ${dict.meta.siteName}` },
@@ -30,7 +30,7 @@ export const viewport: Viewport = { themeColor: "#2B386B" };
 export default async function LangLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const dict = await getDictionary(lang);
+  const dict = await siteDictionary(lang);
 
   return (
     <html lang={lang} dir={dirOf(lang)} className={fontVariables}>

@@ -28,12 +28,12 @@ const PLACEMENTS = ["web_home", "app_home", "parts", "service"] as const;
 /** UTC ← → حقل datetime-local بتوقيت مسقط (UTC+4 دون توقيت صيفي) */
 const toMuscat = (iso?: string) => (iso ? new Date(Date.parse(iso) + 4 * 3600_000).toISOString().slice(0, 16) : "");
 
-function useSave(fn: (prev: AdminState, form: FormData) => Promise<AdminState>) {
+export function useSave(fn: (prev: AdminState, form: FormData) => Promise<AdminState>) {
   const [state, action, pending] = useActionState<AdminState, FormData>(fn, {});
   return { state, pending, onSubmit: keepValues(action), err: (k: string) => state.fieldErrors?.[k]?.[0] };
 }
 
-function Result({ state, c }: { state: AdminState; c: C }) {
+export function Result({ state, c }: { state: AdminState; c: C }) {
   if (state.ok) return <span className="text-sm font-semibold text-success">{c.saved}</span>;
   if (state.error) return <Notice tone="danger">{state.fieldErrors ? c.errorSave : state.error.message}</Notice>;
   return null;
@@ -207,6 +207,7 @@ export function BannerForm({ lang, t, c, banner }: { lang: string; t: T; c: C; b
     <form onSubmit={onSubmit} className="grid gap-4 md:grid-cols-2">
       <input type="hidden" name="lang" value={lang} />
       {banner && <input type="hidden" name="id" value={banner.id} />}
+      <p className="text-sm text-ink-muted md:col-span-2">{t.bannerSize}</p>
       <ImageField lang={lang} label={t.imageAr} name="image_ar_id" initial={banner && { id: banner.image_ar_id, url: banner.image_ar_url }} c={c} t={t} error={err("image_ar_id")} />
       <ImageField lang={lang} label={t.imageEn} name="image_en_id" initial={banner && { id: banner.image_en_id, url: banner.image_en_url }} c={c} t={t} error={err("image_en_id")} />
       <Field label={t.placement} error={err("placement")}>

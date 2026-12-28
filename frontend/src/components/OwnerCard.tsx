@@ -1,13 +1,13 @@
 import type { Locale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/get-dictionary";
 import { listBranches } from "@/lib/api";
 import { formatPhone, telLink, whatsappLink } from "@/lib/format";
 import { safe } from "@/lib/safe";
+import { siteDictionary } from "@/lib/site-content";
 import { buttonStyles } from "./ui";
 
 // The company owner, shown prominently on About and Contact. On Contact it also offers the main branch phone and WhatsApp.
 export async function OwnerCard({ lang, variant }: { lang: Locale; variant: "about" | "contact" }) {
-  const dict = await getDictionary(lang);
+  const dict = await siteDictionary(lang);
   const o = dict.owner;
   const main = variant === "contact" ? (await safe(listBranches(lang), []))[0] : undefined;
 

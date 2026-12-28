@@ -3,7 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { Locale } from "@/i18n/config";
 import { clientHeaders } from "./auth/client";
 import type {
-  Banner, Branch, Brand, ContentPage, EquipmentCard, EquipmentDetail, Facets, Faq, Page, PartCard, PartDetail,
+  Banner, Branch, Brand, ContentPage, EquipmentCard, EquipmentDetail, Facets, Faq, Page, PartCard, PartDetail, SiteContent,
 } from "./types";
 
 // كل القراءات العامة من الـ API تمر من هنا. المحتوى نفسه لكل الزوار، فيُخزَّن مؤقتاً دقائق
@@ -106,6 +106,14 @@ export async function listFaqs(locale: Locale) {
   cacheLife("hours");
   cacheTag("faqs");
   return (await get<{ data: Faq[] }>(`/public/faqs`, locale))?.data ?? [];
+}
+
+/** بالدقائق لا بالساعات: الصورة المرفوعة لا يظهر رابطها قبل انتهاء فحصها */
+export async function getSiteContent(locale: Locale): Promise<SiteContent> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("site-content");
+  return (await get<{ data: SiteContent }>(`/public/site-content`, locale))?.data ?? { texts: [], photos: [] };
 }
 
 export async function listBanners(locale: Locale, placement: string) {

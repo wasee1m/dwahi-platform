@@ -31,6 +31,8 @@ return [
 
     'custom' => [
         'phone' => ['regex' => 'اكتب رقم جوال صحيحاً، مثل 9XXX XXXX أو برمز الدولة.'],
+        'texts.*.ar' => ['required_with' => 'اكتب النص بالعربية والإنجليزية معاً.'],
+        'texts.*.en' => ['required_with' => 'اكتب النص بالعربية والإنجليزية معاً.'],
     ],
 
     'attributes' => [

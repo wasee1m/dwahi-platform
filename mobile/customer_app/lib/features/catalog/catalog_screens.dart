@@ -10,6 +10,7 @@ import '../../core/media.dart';
 import '../../core/order_strings.dart';
 import '../../core/strings.dart';
 import '../auth/auth_controller.dart';
+import '../content/banner_strip.dart';
 import '../orders/order_screens.dart';
 
 // M-07 المعدات، M-08 تفاصيل معدة، M-09 القطع، M-10 تفاصيل قطعة (FR-CAT-01..03، FR-PRT-01..03)
@@ -378,12 +379,14 @@ class _PartsScreenState extends ConsumerState<PartsScreen> {
           label: Text(s.byMachine),
           onPressed: () => context.push('/parts/for-machine'),
         ),
+        const BannerStrip(placement: 'parts'),
         const SizedBox(height: 12),
         if (loading) const Center(child: CircularProgressIndicator()),
         if (failed) LoadError(onRetry: _search),
         if (results != null && results!.isEmpty && !loading) Padding(padding: const EdgeInsets.all(24), child: Center(child: Text(s.empty))),
         for (final p in results ?? const <Map<String, dynamic>>[])
           Card(child: ListTile(
+            leading: SizedBox(width: 56, height: 56, child: NetImage(p['cover_image_url'] as String?, height: 56)),
             title: Text('${ltr(p['part_number'] as String)} · ${p['name']}'),
             subtitle: Text([
               (p['brand'] as Map)['name'] as String,
@@ -426,7 +429,19 @@ class _PartDetailScreenState extends ConsumerState<PartDetailScreen> {
           final models = (p['compatible_models'] as List? ?? const []).cast<Map<String, dynamic>>();
           final media = (p['media'] as List? ?? const []).cast<Map<String, dynamic>>();
           return ListView(padding: screenPadding(context), children: [
-            if (media.isNotEmpty) ClipRRect(borderRadius: BorderRadius.circular(3), child: AspectRatio(aspectRatio: 4 / 3, child: NetImage(media.first['url'] as String?))),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(3),
+              child: AspectRatio(
+                aspectRatio: 4 / 3,
+                child: media.isEmpty
+                    ? const NetImage(null)
+                    : PageView(children: [for (final m in media) NetImage(m['url'] as String?)]),
+              ),
+            ),
+            if (media.isNotEmpty && media.first['credit'] is String) ...[
+              const SizedBox(height: 6),
+              Text(media.first['credit'] as String, style: t.textTheme.bodySmall),
+            ],
             const SizedBox(height: 12),
             Align(
               alignment: AlignmentDirectional.centerStart,

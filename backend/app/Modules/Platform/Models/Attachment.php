@@ -36,6 +36,14 @@ class Attachment extends Model
             : URL::temporarySignedRoute('files.show', now()->addMinutes(15), ['id' => $this->id]);
     }
 
+    /** نسبة الصورة إن حُفظت مع الملف، لصور الكتالوج المجلوبة برخصة تشترط ذكر المصدر */
+    public function credit(): ?string
+    {
+        $name = (string) $this->original_name;
+
+        return str_contains($name, 'Wikimedia Commons') ? $name : null;
+    }
+
     /** @return array{id: string, name: string|null, mime_type: string, url: string|null} */
     public function summary(): array
     {

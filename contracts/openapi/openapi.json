@@ -1050,7 +1050,7 @@
                 }
             },
             "post": {
-                "operationId": "modules.platform.admin.branchAdmin.save_237",
+                "operationId": "modules.platform.admin.branchAdmin.save_240",
                 "tags": [
                     "BranchAdmin"
                 ],
@@ -1216,7 +1216,7 @@
         },
         "/v1/admin/branches/{id}": {
             "put": {
-                "operationId": "modules.platform.admin.branchAdmin.save_238",
+                "operationId": "modules.platform.admin.branchAdmin.save_241",
                 "tags": [
                     "BranchAdmin"
                 ],
@@ -3442,7 +3442,7 @@
                 }
             },
             "post": {
-                "operationId": "modules.catalog.admin.catalogSetup.saveBrand_202",
+                "operationId": "modules.catalog.admin.catalogSetup.saveBrand_203",
                 "tags": [
                     "CatalogSetup"
                 ],
@@ -3591,7 +3591,7 @@
                 }
             },
             "post": {
-                "operationId": "modules.catalog.admin.catalogSetup.saveCategory_204",
+                "operationId": "modules.catalog.admin.catalogSetup.saveCategory_205",
                 "tags": [
                     "CatalogSetup"
                 ],
@@ -3820,7 +3820,7 @@
                 }
             },
             "post": {
-                "operationId": "modules.catalog.admin.catalogSetup.saveModel_206",
+                "operationId": "modules.catalog.admin.catalogSetup.saveModel_207",
                 "tags": [
                     "CatalogSetup"
                 ],
@@ -3969,7 +3969,7 @@
         },
         "/v1/admin/brands/{id}": {
             "put": {
-                "operationId": "modules.catalog.admin.catalogSetup.saveBrand_203",
+                "operationId": "modules.catalog.admin.catalogSetup.saveBrand_204",
                 "tags": [
                     "CatalogSetup"
                 ],
@@ -4078,7 +4078,7 @@
         },
         "/v1/admin/categories/{id}": {
             "put": {
-                "operationId": "modules.catalog.admin.catalogSetup.saveCategory_205",
+                "operationId": "modules.catalog.admin.catalogSetup.saveCategory_206",
                 "tags": [
                     "CatalogSetup"
                 ],
@@ -4186,7 +4186,7 @@
         },
         "/v1/admin/models/{id}": {
             "put": {
-                "operationId": "modules.catalog.admin.catalogSetup.saveModel_207",
+                "operationId": "modules.catalog.admin.catalogSetup.saveModel_208",
                 "tags": [
                     "CatalogSetup"
                 ],
@@ -5426,7 +5426,7 @@
                 }
             },
             "post": {
-                "operationId": "modules.content.admin.contentAdmin.savePage_220",
+                "operationId": "modules.content.admin.contentAdmin.savePage_221",
                 "tags": [
                     "ContentAdmin"
                 ],
@@ -5681,7 +5681,7 @@
                 }
             },
             "put": {
-                "operationId": "modules.content.admin.contentAdmin.savePage_222",
+                "operationId": "modules.content.admin.contentAdmin.savePage_223",
                 "tags": [
                     "ContentAdmin"
                 ],
@@ -5876,7 +5876,7 @@
                 }
             },
             "post": {
-                "operationId": "modules.content.admin.contentAdmin.saveFaq_224",
+                "operationId": "modules.content.admin.contentAdmin.saveFaq_225",
                 "tags": [
                     "ContentAdmin"
                 ],
@@ -6058,7 +6058,7 @@
         },
         "/v1/admin/faqs/{id}": {
             "put": {
-                "operationId": "modules.content.admin.contentAdmin.saveFaq_226",
+                "operationId": "modules.content.admin.contentAdmin.saveFaq_227",
                 "tags": [
                     "ContentAdmin"
                 ],
@@ -6285,7 +6285,7 @@
                 }
             },
             "post": {
-                "operationId": "modules.content.admin.contentAdmin.saveBanner_228",
+                "operationId": "modules.content.admin.contentAdmin.saveBanner_229",
                 "tags": [
                     "ContentAdmin"
                 ],
@@ -6397,7 +6397,7 @@
         },
         "/v1/admin/banners/{id}": {
             "put": {
-                "operationId": "modules.content.admin.contentAdmin.saveBanner_229",
+                "operationId": "modules.content.admin.contentAdmin.saveBanner_230",
                 "tags": [
                     "ContentAdmin"
                 ],
@@ -20295,7 +20295,7 @@
         },
         "/v1/me/uploads": {
             "post": {
-                "operationId": "modules.platform.file.upload_35",
+                "operationId": "modules.platform.file.upload_36",
                 "summary": "POST /me/uploads: \u0635\u0648\u0631 \u0627\u0644\u0642\u0637\u0639 \u0648\u0627\u0644\u0633\u0644\u0646\u062f\u0631 \u0648\u0623\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621 \u0648\u0645\u0631\u0641\u0642\u0627\u062a \u0627\u0644\u0631\u0633\u0627\u0626\u0644. \u062e\u0627\u0635\u0629 \u062f\u0627\u0626\u0645\u0627\u064b (NFR-11)",
                 "tags": [
                     "File"
@@ -20475,7 +20475,7 @@
         },
         "/v1/tech/uploads": {
             "post": {
-                "operationId": "modules.platform.file.upload_104",
+                "operationId": "modules.platform.file.upload_105",
                 "summary": "POST /me/uploads: \u0635\u0648\u0631 \u0627\u0644\u0642\u0637\u0639 \u0648\u0627\u0644\u0633\u0644\u0646\u062f\u0631 \u0648\u0623\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621 \u0648\u0645\u0631\u0641\u0642\u0627\u062a \u0627\u0644\u0631\u0633\u0627\u0626\u0644. \u062e\u0627\u0635\u0629 \u062f\u0627\u0626\u0645\u0627\u064b (NFR-11)",
                 "tags": [
                     "File"
@@ -20593,7 +20593,7 @@
         },
         "/v1/admin/staff-uploads": {
             "post": {
-                "operationId": "modules.platform.file.upload_137",
+                "operationId": "modules.platform.file.upload_138",
                 "summary": "POST /me/uploads: \u0635\u0648\u0631 \u0627\u0644\u0642\u0637\u0639 \u0648\u0627\u0644\u0633\u0644\u0646\u062f\u0631 \u0648\u0623\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621 \u0648\u0645\u0631\u0641\u0642\u0627\u062a \u0627\u0644\u0631\u0633\u0627\u0626\u0644. \u062e\u0627\u0635\u0629 \u062f\u0627\u0626\u0645\u0627\u064b (NFR-11)",
                 "tags": [
                     "File"
@@ -25683,7 +25683,7 @@
         },
         "/v1/me/notifications": {
             "get": {
-                "operationId": "modules.notifications.notification.index_93",
+                "operationId": "modules.notifications.notification.index_94",
                 "tags": [
                     "Notification"
                 ],
@@ -25826,7 +25826,7 @@
         },
         "/v1/me/notifications/count": {
             "get": {
-                "operationId": "modules.notifications.notification.count_94",
+                "operationId": "modules.notifications.notification.count_95",
                 "summary": "\u0644\u0644\u0639\u062f\u0627\u062f \u0641\u064a \u0631\u0623\u0633 \u0627\u0644\u0635\u0641\u062d\u0629 \u0648\u0627\u0644\u062a\u0637\u0628\u064a\u0642",
                 "tags": [
                     "Notification"
@@ -25886,7 +25886,7 @@
         },
         "/v1/me/notifications/read-all": {
             "post": {
-                "operationId": "modules.notifications.notification.readAll_95",
+                "operationId": "modules.notifications.notification.readAll_96",
                 "tags": [
                     "Notification"
                 ],
@@ -25945,7 +25945,7 @@
         },
         "/v1/me/notifications/{id}/read": {
             "post": {
-                "operationId": "modules.notifications.notification.read_96",
+                "operationId": "modules.notifications.notification.read_97",
                 "tags": [
                     "Notification"
                 ],
@@ -26017,7 +26017,7 @@
         },
         "/v1/admin/notifications": {
             "get": {
-                "operationId": "modules.notifications.notification.index_118",
+                "operationId": "modules.notifications.notification.index_119",
                 "tags": [
                     "Notification"
                 ],
@@ -26160,7 +26160,7 @@
         },
         "/v1/admin/notifications/count": {
             "get": {
-                "operationId": "modules.notifications.notification.count_119",
+                "operationId": "modules.notifications.notification.count_120",
                 "summary": "\u0644\u0644\u0639\u062f\u0627\u062f \u0641\u064a \u0631\u0623\u0633 \u0627\u0644\u0635\u0641\u062d\u0629 \u0648\u0627\u0644\u062a\u0637\u0628\u064a\u0642",
                 "tags": [
                     "Notification"
@@ -26220,7 +26220,7 @@
         },
         "/v1/admin/notifications/read-all": {
             "post": {
-                "operationId": "modules.notifications.notification.readAll_120",
+                "operationId": "modules.notifications.notification.readAll_121",
                 "tags": [
                     "Notification"
                 ],
@@ -26279,7 +26279,7 @@
         },
         "/v1/admin/notifications/{id}/read": {
             "post": {
-                "operationId": "modules.notifications.notification.read_121",
+                "operationId": "modules.notifications.notification.read_122",
                 "tags": [
                     "Notification"
                 ],
@@ -32677,6 +32677,100 @@
                                                 "seo_title",
                                                 "seo_description",
                                                 "updated_at"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/public/site-content": {
+            "get": {
+                "operationId": "publicContent.siteContent",
+                "summary": "\u062a\u0639\u062f\u064a\u0644\u0627\u062a \u0627\u0644\u0623\u062f\u0645\u0646 \u0639\u0644\u0649 \u0646\u0635\u0648\u0635 \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0635\u0648\u0631\u0647. \u0645\u0627 \u0644\u0627 \u064a\u0638\u0647\u0631 \u0647\u0646\u0627 \u064a\u0639\u0631\u0636\u0647 \u0627\u0644\u0645\u0648\u0642\u0639 \u0628\u0646\u0635\u0647 \u0648\u0635\u0648\u0631\u062a\u0647 \u0627\u0644\u0623\u0635\u0644\u064a\u064a\u0646",
+                "tags": [
+                    "PublicContent"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "texts": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "key": {
+                                                                "type": "string"
+                                                            },
+                                                            "text": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "key",
+                                                            "text"
+                                                        ]
+                                                    }
+                                                },
+                                                "photos": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "slot": {
+                                                                "type": "string"
+                                                            },
+                                                            "url": {
+                                                                "type": "null"
+                                                            },
+                                                            "hidden": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "slot",
+                                                            "url",
+                                                            "hidden"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "texts",
+                                                "photos"
                                             ]
                                         }
                                     },
@@ -48346,6 +48440,293 @@
                                                     "updated_by"
                                                 ]
                                             }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/admin/site-content": {
+            "get": {
+                "operationId": "siteContent.show",
+                "tags": [
+                    "SiteContent"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "texts": {
+                                                    "type": "array",
+                                                    "description": "\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u0641\u0627\u0631\u063a\u0629: \u0627\u0644\u0646\u0635 \u0623\u0648 \u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u0623\u0635\u0644\u064a\u0629",
+                                                    "items": {}
+                                                },
+                                                "photos": {
+                                                    "type": "array",
+                                                    "items": {}
+                                                }
+                                            },
+                                            "required": [
+                                                "texts",
+                                                "photos"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "put": {
+                "operationId": "siteContent.update",
+                "summary": "PUT /admin/site-content: \u064a\u064f\u062d\u0641\u0638 \u0627\u0644\u0645\u0631\u0633\u064e\u0644 \u0641\u0642\u0637 \u0648\u064a\u0628\u0642\u0649 \u063a\u064a\u0631\u0647\u060c \u0648\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u0641\u0627\u0631\u063a\u0629 \u062a\u0639\u064a\u062f \u0627\u0644\u0646\u0635 \u0623\u0648 \u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u0623\u0635\u0644\u064a\u0629",
+                "tags": [
+                    "SiteContent"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "texts": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "key": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "meta.tagline",
+                                                        "home.heroTitle",
+                                                        "home.heroText",
+                                                        "home.heroPhoto",
+                                                        "home.yearsValue",
+                                                        "home.yearsLabel",
+                                                        "home.techniciansValue",
+                                                        "home.techniciansLabel",
+                                                        "home.workshopValue",
+                                                        "home.workshopLabel",
+                                                        "home.activities",
+                                                        "home.browseEquipment",
+                                                        "home.browseEquipmentText",
+                                                        "home.findPart",
+                                                        "home.findPartText",
+                                                        "home.requestService",
+                                                        "home.requestServiceText",
+                                                        "home.featured",
+                                                        "home.brands",
+                                                        "home.visitUs",
+                                                        "home.appTitle",
+                                                        "home.appText",
+                                                        "services.title",
+                                                        "services.intro",
+                                                        "services.howTitle",
+                                                        "services.cta",
+                                                        "services.ctaText",
+                                                        "gallery.title",
+                                                        "owner.label",
+                                                        "owner.name",
+                                                        "owner.kunya",
+                                                        "owner.about",
+                                                        "owner.contact",
+                                                        "services.list.0.title",
+                                                        "services.list.0.text",
+                                                        "services.steps.0",
+                                                        "services.list.1.title",
+                                                        "services.list.1.text",
+                                                        "services.steps.1",
+                                                        "services.list.2.title",
+                                                        "services.list.2.text",
+                                                        "services.steps.2",
+                                                        "services.list.3.title",
+                                                        "services.list.3.text",
+                                                        "services.steps.3",
+                                                        "services.list.4.title",
+                                                        "services.list.4.text",
+                                                        "services.steps.4",
+                                                        "services.list.5.title",
+                                                        "services.list.5.text",
+                                                        "services.steps.5",
+                                                        "gallery.captions.work-3306",
+                                                        "gallery.captions.work-125e",
+                                                        "gallery.captions.work-wa320-housing",
+                                                        "gallery.captions.work-wa320-parts",
+                                                        "gallery.captions.work-5",
+                                                        "gallery.captions.work-6",
+                                                        "gallery.captions.work-7",
+                                                        "gallery.captions.work-8"
+                                                    ]
+                                                },
+                                                "ar": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "description": "NFR-14: \u0627\u0644\u0644\u063a\u062a\u0627\u0646 \u0645\u0639\u0627\u064b\u060c \u0641\u0644\u0627 \u064a\u0628\u0642\u0649 \u0627\u0644\u0645\u0648\u0642\u0639 \u0628\u0646\u0635 \u062c\u062f\u064a\u062f \u0641\u064a \u0644\u063a\u0629 \u0648\u0642\u062f\u064a\u0645 \u0641\u064a \u0627\u0644\u0623\u062e\u0631\u0649",
+                                                    "maxLength": 500
+                                                },
+                                                "en": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "maxLength": 500
+                                                }
+                                            },
+                                            "required": [
+                                                "key"
+                                            ]
+                                        },
+                                        "maxItems": 200,
+                                        "uniqueItems": true
+                                    },
+                                    "photos": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "slot": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "hero-loader",
+                                                        "home-equipment",
+                                                        "home-parts",
+                                                        "home-service",
+                                                        "service-diesel",
+                                                        "service-hydraulics",
+                                                        "service-transmission",
+                                                        "service-tipper",
+                                                        "service-breaker",
+                                                        "service-diagnostics",
+                                                        "work-3306",
+                                                        "work-125e",
+                                                        "work-wa320-housing",
+                                                        "work-wa320-parts",
+                                                        "work-5",
+                                                        "work-6",
+                                                        "work-7",
+                                                        "work-8"
+                                                    ]
+                                                },
+                                                "attachment_id": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "format": "uuid"
+                                                },
+                                                "hidden": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "slot"
+                                            ]
+                                        },
+                                        "maxItems": 50,
+                                        "uniqueItems": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "texts": {
+                                                    "type": "array",
+                                                    "description": "\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u0641\u0627\u0631\u063a\u0629: \u0627\u0644\u0646\u0635 \u0623\u0648 \u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u0623\u0635\u0644\u064a\u0629",
+                                                    "items": {}
+                                                },
+                                                "photos": {
+                                                    "type": "array",
+                                                    "items": {}
+                                                }
+                                            },
+                                            "required": [
+                                                "texts",
+                                                "photos"
+                                            ]
                                         }
                                     },
                                     "required": [

@@ -5,16 +5,14 @@ import 'package:dwahi_ui/dwahi_ui.dart';
 
 import '../../core/api.dart';
 import '../../core/format.dart';
-import '../../core/media.dart';
 import '../../core/strings.dart';
 import '../auth/auth_controller.dart';
 import '../catalog/catalog_screens.dart';
+import '../content/banner_strip.dart';
 import '../notifications/notifications_screen.dart';
 
 // M-06 الرئيسية: بحث موحد، وثلاثة إجراءات، و"بحاجة لإجراء منك"، والبنرات (FR-CMS-04)، والمعدات المميزة
 
-final _bannersProvider = FutureProvider.autoDispose<List<Map<String, dynamic>>>(
-    (ref) async => (await ref.read(apiProvider).page('/public/banners', query: {'placement': 'app_home'}, auth: false)).rows);
 final _featuredProvider = FutureProvider.autoDispose<List<Map<String, dynamic>>>(
     (ref) async => (await ref.read(apiProvider).page('/equipment', query: {'featured': 1, 'limit': 6})).rows);
 final awaitingProvider = FutureProvider.autoDispose<List<Map<String, dynamic>>>((ref) async {
@@ -31,7 +29,6 @@ class HomeScreen extends ConsumerWidget {
     final t = Theme.of(context);
     final me = ref.watch(authProvider).value;
     final lang = Localizations.localeOf(context).languageCode;
-    final banners = ref.watch(_bannersProvider).value ?? const [];
     final featured = ref.watch(_featuredProvider).value ?? const [];
     final awaiting = ref.watch(awaitingProvider).value ?? const [];
 
@@ -39,7 +36,7 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(title: const DwLogo(size: 36), actions: [if (me != null) const NotificationBell()]),
       body: RefreshIndicator(
         onRefresh: () async {
-          ref.invalidate(_bannersProvider);
+          ref.invalidate(bannersProvider('app_home'));
           ref.invalidate(_featuredProvider);
           ref.invalidate(awaitingProvider);
           ref.invalidate(unreadCountProvider);
@@ -88,21 +85,7 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
           ],
-          if (banners.isNotEmpty) ...[
-            const SizedBox(height: 20),
-            SizedBox(height: 140, child: PageView(children: [
-              for (final b in banners)
-                Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: ClipRRect(borderRadius: BorderRadius.circular(3), child: GestureDetector(
-                  onTap: b['link'] == null ? null : () {
-                    final link = b['link'] as String;
-                    // الرابط الداخلي /ar/parts أو /parts ← مسار التطبيق، والخارجي في المتصفح
-                    final path = link.replaceFirst(RegExp(r'^/(ar|en)(?=/)'), '');
-                    path.startsWith('/') ? context.go(path) : openExternal(link);
-                  },
-                  child: NetImage(b['image_url'] as String?),
-                ))),
-            ])),
-          ],
+          const BannerStrip(placement: 'app_home'),
           if (featured.isNotEmpty) ...[
             const SizedBox(height: 20),
             Text(s.featured, style: t.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),

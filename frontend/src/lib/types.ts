@@ -32,7 +32,7 @@ export type EquipmentDetail = EquipmentCard & {
   source_machine: string | null;
   missing_parts: string | null;
   specs: { label: string; value: string; unit: string | null }[];
-  media: { url: string; width: number | null; height: number | null }[];
+  media: { url: string; width: number | null; height: number | null; credit: string | null }[];
   branch: { name: string; whatsapp_sales: string | null; phone: string | null } | null;
   similar: EquipmentCard[];
 };
@@ -68,7 +68,7 @@ export type PartDetail = PartCard & {
   is_returnable: boolean;
   alternatives: { number: string; brand: string | null }[];
   compatible_models: { brand: string; model_name: string; slug: string }[];
-  media: { url: string }[];
+  media: { url: string; credit: string | null }[];
 };
 
 export type Branch = {
@@ -99,5 +99,11 @@ export type ContentPage = {
 export type Faq = { id: string; section: string; question: string; answer: string };
 
 export type Banner = { id: string; image_url: string; link: string | null };
+
+/** تعديلات الأدمن فقط: ما لا يظهر هنا يُعرض بنصه وصورته الأصليين */
+export type SiteContent = {
+  texts: { key: string; text: string }[];
+  photos: { slot: string; url: string | null; hidden: boolean }[];
+};
 
 export type Brand = Named & { logo_url: string | null; is_represented: boolean };

@@ -2,18 +2,20 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { EquipmentCard } from "@/components/EquipmentCard";
 import { Photo } from "@/components/Photo";
+import { SiteBanners } from "@/components/SiteBanners";
 import { ButtonLink, CardGridSkeleton, Container } from "@/components/ui";
 import { hasLocale, type Locale } from "@/i18n/config";
-import { getDictionary, type Dictionary } from "@/i18n/get-dictionary";
+import type { Dictionary } from "@/i18n/get-dictionary";
 import { featuredEquipment, listBranches, listBrands } from "@/lib/api";
 import { safe } from "@/lib/safe";
+import { siteDictionary, sitePhotos } from "@/lib/site-content";
 import { notFound } from "next/navigation";
 
-// W-01 الرئيسية (FR-CMS-01). شهادات العملاء تظهر مع التقييمات (S9)، والبنرات حين تُضاف من A-14.
+// W-01 الرئيسية (FR-CMS-01). شهادات العملاء تظهر مع التقييمات (S9)، والنصوص والصور والبنرات تُعدَّل من A-14.
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const dict = await getDictionary(lang);
+  const [dict, photos] = await Promise.all([siteDictionary(lang), sitePhotos(lang)]);
   const t = dict.home;
 
   return (
@@ -33,14 +35,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </form>
           </div>
           <div className="space-y-3">
-            <Photo name="hero-loader" alt={t.heroPhoto} priority className="aspect-[16/9] rounded-md" sizes="(min-width: 1152px) 500px, (min-width: 768px) 45vw, 100vw" />
+            <Photo name="hero-loader" src={photos.src("hero-loader")} alt={t.heroPhoto} priority className="aspect-[16/9] rounded-md" sizes="(min-width: 1152px) 500px, (min-width: 768px) 45vw, 100vw" />
             <div className="grid grid-cols-3 gap-3 text-center">
               {[
-                ["+30", t.yearsLabel],
-                ["20", t.techniciansLabel],
-                ["1", t.workshopLabel],
-              ].map(([value, label]) => (
-                <div key={label} className="rounded-md border border-sand-300 bg-sand-100 p-4">
+                [t.yearsValue, t.yearsLabel],
+                [t.techniciansValue, t.techniciansLabel],
+                [t.workshopValue, t.workshopLabel],
+              ].map(([value, label], i) => (
+                <div key={i} className="rounded-md border border-sand-300 bg-sand-100 p-4">
                   <p className="num font-display text-3xl font-extrabold text-sun-text">{value}</p>
                   <p className="mt-1 text-xs text-ink-muted">{label}</p>
                 </div>
@@ -49,6 +51,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
         </Container>
       </section>
+
+      <Suspense>
+        <SiteBanners lang={lang} placement="web_home" label={t.banner} />
+      </Suspense>
 
       <Container className="py-12">
         <h2 className="text-2xl">{t.activities}</h2>
@@ -59,7 +65,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             { href: "/services", photo: "home-service", title: t.requestService, text: t.requestServiceText },
           ].map((a) => (
             <Link key={a.href} href={`/${lang}${a.href}`} className="group overflow-hidden rounded-md border border-sand-300 bg-sand-0 hover:border-sun">
-              <Photo name={a.photo} className="aspect-[3/2]" sizes="(min-width: 768px) 33vw, 100vw" />
+              <Photo name={a.photo} src={photos.src(a.photo)} className="aspect-[3/2]" sizes="(min-width: 768px) 33vw, 100vw" />
               <div className="p-6">
                 <h3 className="text-lg">{a.title}</h3>
                 <p className="mt-2 text-sm text-ink-muted">{a.text}</p>

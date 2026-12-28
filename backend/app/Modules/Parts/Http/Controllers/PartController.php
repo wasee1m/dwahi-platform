@@ -46,7 +46,7 @@ class PartController
             'compatible_models' => $part->compatibleModels->map(fn ($m) => [
                 'brand' => $m->brand->name, 'model_name' => $m->model_name, 'slug' => $m->slug,
             ])->values(),
-            'media' => $part->media->map(fn ($m) => ['url' => $m->url()])->filter(fn ($m) => $m['url'])->values(),
+            'media' => $part->media->map(fn ($m) => ['url' => $m->url(), 'credit' => $m->credit()])->filter(fn ($m) => $m['url'])->values(),
         ]]);
     }
 }

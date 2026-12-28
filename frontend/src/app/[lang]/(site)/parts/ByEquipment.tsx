@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { AvailabilityBadge } from "@/components/Badges";
 import { ButtonLink } from "@/components/ui";
@@ -80,9 +81,14 @@ export async function ByEquipment({ lang, dict, model, equipment }: { lang: Loca
           <ul className="divide-y divide-sand-300 rounded-md border border-sand-300 bg-sand-0">
             {g.parts.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm">
-                <span>
+                <span className="flex min-w-0 items-center gap-3">
+                  <Link href={`/${lang}/parts/${p.brand.slug}/${p.part_number_normalized}`} className="relative block size-14 shrink-0 overflow-hidden rounded-sm bg-sand-200">
+                    {p.cover_image_url ? <Image src={p.cover_image_url} alt={p.name} fill sizes="56px" className="object-cover" /> : null}
+                  </Link>
+                  <span>
                   <Link href={`/${lang}/parts/${p.brand.slug}/${p.part_number_normalized}`} className="num font-semibold text-sun-text hover:underline">{p.part_number}</Link>
                   {" · "}{p.name} <span className="text-ink-muted">({p.brand.name})</span>
+                  </span>
                 </span>
                 <span className="flex flex-wrap items-center gap-3">
                   <span className="num">{formatMoney(p.price, lang)}</span>

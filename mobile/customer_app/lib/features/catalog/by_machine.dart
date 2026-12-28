@@ -106,6 +106,7 @@ class _ByMachineScreenState extends ConsumerState<ByMachineScreen> {
                       Padding(padding: const EdgeInsets.only(top: 12, bottom: 4), child: Text('${g['category'] ?? s.otherCategory}', style: t.titleSmall)),
                       for (final p in (g['parts'] as List).cast<Map<String, dynamic>>())
                         Card(child: ListTile(
+                          leading: SizedBox(width: 56, height: 56, child: NetImage(p['cover_image_url'] as String?, height: 56)),
                           title: Text('${ltr(p['part_number'] as String)} · ${p['name']}'),
                           subtitle: Text('${s.availability(p['availability'] as String? ?? '')} · ${formatMoney(p['price'] as Map<String, dynamic>?, lang)}'),
                           trailing: equipmentId == null

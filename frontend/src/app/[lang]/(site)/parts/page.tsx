@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AvailabilityBadge } from "@/components/Badges";
+import { SiteBanners } from "@/components/SiteBanners";
 import { ButtonLink, Container, PageHeader, Skeleton } from "@/components/ui";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/get-dictionary";
@@ -29,6 +31,9 @@ export default async function PartsPage({ params, searchParams }: Props) {
   return (
     <>
       <PageHeader title={dict.parts.title}>{dict.parts.hint}</PageHeader>
+      <Suspense>
+        <SiteBanners lang={lang} placement="parts" label={dict.home.banner} />
+      </Suspense>
       <Container className="py-8">
         <Suspense fallback={<Skeleton className="h-64" />}>
           <Results lang={lang} dict={dict} searchParams={searchParams} />
@@ -82,6 +87,7 @@ async function Results({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
             <table className="w-full min-w-[640px] text-sm">
               <thead className="bg-sand-200 text-start">
                 <tr>
+                  <th scope="col" className="px-4 py-3 text-start"><span className="sr-only">{t.photo}</span></th>
                   <th scope="col" className="px-4 py-3 text-start">{t.partNumber}</th>
                   <th scope="col" className="px-4 py-3 text-start">{t.name}</th>
                   <th scope="col" className="px-4 py-3 text-start">{t.brand}</th>
@@ -92,6 +98,13 @@ async function Results({ lang, dict, searchParams }: { lang: Locale; dict: Dicti
               <tbody className="divide-y divide-sand-300">
                 {results.map((p) => (
                   <tr key={p.id} className="hover:bg-sand-100">
+                    <td className="px-4 py-3">
+                      <Link href={`/${lang}/parts/${p.brand.slug}/${p.part_number_normalized}`} className="relative block size-14 overflow-hidden rounded-sm bg-sand-200">
+                        {p.cover_image_url ? (
+                          <Image src={p.cover_image_url} alt={p.name} fill sizes="56px" className="object-cover" />
+                        ) : null}
+                      </Link>
+                    </td>
                     <td className="px-4 py-3">
                       <Link href={`/${lang}/parts/${p.brand.slug}/${p.part_number_normalized}`} className="num font-semibold text-sun-text hover:underline">
                         {p.part_number}

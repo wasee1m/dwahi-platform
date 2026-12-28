@@ -47,7 +47,7 @@ class EquipmentDetailResource extends EquipmentCardResource
             'source_machine' => $this->source_machine,
             'missing_parts' => $this->missing_parts,
             'specs' => $specs,
-            'media' => $this->media->map(fn ($m) => ['url' => $m->url(), 'width' => $m->width, 'height' => $m->height])
+            'media' => $this->media->map(fn ($m) => ['url' => $m->url(), 'width' => $m->width, 'height' => $m->height, 'credit' => $m->credit()])
                 ->filter(fn ($m) => $m['url'] !== null)->values(),
             'branch' => $this->branch ? [
                 'name' => $this->branch->localized('name'),

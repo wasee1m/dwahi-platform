@@ -616,7 +616,27 @@
       "cols": { "number": "Number", "name": "Name", "brand": "Brand", "price": "Price", "onHand": "On hand", "active": "Visible" }
     },
     "content": {
-      "title": "Content", "pages": "Pages", "faqs": "FAQs", "banners": "Banners",
+      "title": "Content", "pages": "Pages", "faqs": "FAQs", "banners": "Banners", "site": "Site content",
+      "siteIntro": "The website's texts and photos. This tab changes the website only. Write every text in Arabic and English. To restore the original text, clear both fields and save.",
+      "pagesIntro": "Published pages appear on the website. Terms, privacy, returns and warranty also appear in the customer app.",
+      "faqsIntro": "Visible questions appear on the website FAQ page and on the help screen in the app.",
+      "bannersIntro": "Each banner appears only in its placement. App home appears in the customer app. Spare parts appears on the website parts page and the app parts tab. Service appears on the website service page. Button and tab labels stay fixed inside the app.",
+      "siteSections": { "home": "Home page", "services": "Service page", "gallery": "Workshop gallery (About us)", "owner": "Owner and footer" },
+      "siteLabels": {
+        "home.heroTitle": "Main heading", "home.heroText": "Text under the heading", "home.heroPhoto": "Photo description (screen readers)",
+        "home.yearsValue": "First number", "home.yearsLabel": "First number label", "home.techniciansValue": "Second number", "home.techniciansLabel": "Second number label",
+        "home.workshopValue": "Third number", "home.workshopLabel": "Third number label", "home.activities": "Heading of the three sections",
+        "home.browseEquipment": "Equipment card: title", "home.browseEquipmentText": "Equipment card: text", "home.findPart": "Parts card: title", "home.findPartText": "Parts card: text",
+        "home.requestService": "Service card: title", "home.requestServiceText": "Service card: text", "home.featured": "Featured equipment heading", "home.brands": "Brands heading",
+        "home.visitUs": "Workshop visit heading", "home.appTitle": "App heading", "home.appText": "App text",
+        "services.title": "Page title", "services.intro": "Introduction", "services.howTitle": "Steps heading", "services.cta": "Contact heading", "services.ctaText": "Contact text",
+        "gallery.title": "Gallery heading", "owner.label": "Role", "owner.name": "Owner name", "owner.kunya": "Kunya", "owner.about": "Intro on About us", "owner.contact": "Intro on Contact",
+        "meta.tagline": "Short description (footer and browser title)"
+      },
+      "siteService": "Service", "siteStep": "Step", "siteCaption": "Photo caption", "siteTitle": "Title", "siteText": "Text",
+      "arabic": "Arabic", "english": "English", "hidePhoto": "Hide from the gallery", "originalPhoto": "Restore original photo", "noPhoto": "No photo",
+      "siteLoadError": "Could not load the content. Refresh the page and try again.",
+      "bannerSize": "Best size for a website banner: three times as wide as it is tall, such as 1800×600.",
       "newPage": "New page", "slug": "URL slug", "slugHint": "Lowercase letters, digits and hyphens. Fixed after creation.",
       "titleAr": "Title in Arabic", "titleEn": "Title in English", "bodyAr": "Content in Arabic", "bodyEn": "Content in English",
       "bodyHint": "## heading, ### subheading, - list item, > notice, **bold**. A blank line between paragraphs.",

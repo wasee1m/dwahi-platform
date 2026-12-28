@@ -36,9 +36,13 @@
     "featured": "Featured equipment",
     "viewAll": "View all",
     "whyUs": "Why DWAHI-ALBADIA",
+    "yearsValue": "+30",
     "yearsLabel": "years of experience",
+    "techniciansValue": "20",
     "techniciansLabel": "workshop technicians",
+    "workshopValue": "1",
     "workshopLabel": "workshop in Al-Awhi Industrial Area",
+    "banner": "Offer from DWAHI-ALBADIA",
     "brands": "Brands we work on",
     "visitUs": "Visit the workshop",
     "appTitle": "The DWAHI-ALBADIA app",
@@ -102,6 +106,7 @@
     "placeholder": "Part number or name",
     "hint": "Type the number as it is, with or without dashes. We search original and alternative numbers.",
     "search": "Search",
+    "photo": "Photo",
     "partNumber": "Part number",
     "name": "Name",
     "brand": "Brand",
@@ -155,7 +160,11 @@
       "work-3306": "Caterpillar 3306 engine after service",
       "work-125e": "Komatsu 125E engine overhaul",
       "work-wa320-housing": "Cracked WA320 wheel loader transmission housing, repaired",
-      "work-wa320-parts": "WA320 transmission stripped down in the workshop"
+      "work-wa320-parts": "WA320 transmission stripped down in the workshop",
+      "work-5": "",
+      "work-6": "",
+      "work-7": "",
+      "work-8": ""
     }
   },
   "owner": {

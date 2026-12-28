@@ -1,6 +1,7 @@
 import "server-only";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import type { Locale } from "@/i18n/config";
 import type { components } from "@/lib/api-schema";
 import { accessToken, type Area } from "./session";
@@ -81,8 +82,9 @@ export async function authed<T>(area: Area, locale: Locale, path: string, init: 
   return result;
 }
 
-export async function currentUser(area: Area, locale: Locale): Promise<Me> {
+/** مرة واحدة لكل عرض صفحة: الإطار والصفحة يطلبانه معاً، و cache يشارك النتيجة بينهما (لا بين الطلبات) */
+export const currentUser = cache(async (area: Area, locale: Locale): Promise<Me> => {
   const result = await authed<Me>(area, locale, "/me");
   if (!result.ok) throw new Error(`GET /me failed: ${result.error.code}`);
   return result.data;
-}
+});

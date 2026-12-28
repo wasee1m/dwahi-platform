@@ -62,7 +62,7 @@ export interface paths {
         };
         get: operations["branchAdmin.index"];
         put?: never;
-        post: operations["modules.platform.admin.branchAdmin.save_237"];
+        post: operations["modules.platform.admin.branchAdmin.save_240"];
         delete?: never;
         options?: never;
         head?: never;
@@ -77,7 +77,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["modules.platform.admin.branchAdmin.save_238"];
+        put: operations["modules.platform.admin.branchAdmin.save_241"];
         post?: never;
         delete?: never;
         options?: never;
@@ -178,7 +178,7 @@ export interface paths {
         };
         get: operations["catalogSetup.brands"];
         put?: never;
-        post: operations["modules.catalog.admin.catalogSetup.saveBrand_202"];
+        post: operations["modules.catalog.admin.catalogSetup.saveBrand_203"];
         delete?: never;
         options?: never;
         head?: never;
@@ -194,7 +194,7 @@ export interface paths {
         };
         get: operations["catalogSetup.categories"];
         put?: never;
-        post: operations["modules.catalog.admin.catalogSetup.saveCategory_204"];
+        post: operations["modules.catalog.admin.catalogSetup.saveCategory_205"];
         delete?: never;
         options?: never;
         head?: never;
@@ -210,7 +210,7 @@ export interface paths {
         };
         get: operations["catalogSetup.models"];
         put?: never;
-        post: operations["modules.catalog.admin.catalogSetup.saveModel_206"];
+        post: operations["modules.catalog.admin.catalogSetup.saveModel_207"];
         delete?: never;
         options?: never;
         head?: never;
@@ -225,7 +225,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["modules.catalog.admin.catalogSetup.saveBrand_203"];
+        put: operations["modules.catalog.admin.catalogSetup.saveBrand_204"];
         post?: never;
         delete?: never;
         options?: never;
@@ -241,7 +241,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["modules.catalog.admin.catalogSetup.saveCategory_205"];
+        put: operations["modules.catalog.admin.catalogSetup.saveCategory_206"];
         post?: never;
         delete?: never;
         options?: never;
@@ -257,7 +257,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["modules.catalog.admin.catalogSetup.saveModel_207"];
+        put: operations["modules.catalog.admin.catalogSetup.saveModel_208"];
         post?: never;
         delete?: never;
         options?: never;
@@ -425,7 +425,7 @@ export interface paths {
         };
         get: operations["contentAdmin.pages"];
         put?: never;
-        post: operations["modules.content.admin.contentAdmin.savePage_220"];
+        post: operations["modules.content.admin.contentAdmin.savePage_221"];
         delete?: never;
         options?: never;
         head?: never;
@@ -440,7 +440,7 @@ export interface paths {
             cookie?: never;
         };
         get: operations["contentAdmin.page"];
-        put: operations["modules.content.admin.contentAdmin.savePage_222"];
+        put: operations["modules.content.admin.contentAdmin.savePage_223"];
         post?: never;
         delete?: never;
         options?: never;
@@ -457,7 +457,7 @@ export interface paths {
         };
         get: operations["contentAdmin.faqs"];
         put?: never;
-        post: operations["modules.content.admin.contentAdmin.saveFaq_224"];
+        post: operations["modules.content.admin.contentAdmin.saveFaq_225"];
         delete?: never;
         options?: never;
         head?: never;
@@ -489,7 +489,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["modules.content.admin.contentAdmin.saveFaq_226"];
+        put: operations["modules.content.admin.contentAdmin.saveFaq_227"];
         post?: never;
         delete?: never;
         options?: never;
@@ -506,7 +506,7 @@ export interface paths {
         };
         get: operations["contentAdmin.banners"];
         put?: never;
-        post: operations["modules.content.admin.contentAdmin.saveBanner_228"];
+        post: operations["modules.content.admin.contentAdmin.saveBanner_229"];
         delete?: never;
         options?: never;
         head?: never;
@@ -521,7 +521,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["modules.content.admin.contentAdmin.saveBanner_229"];
+        put: operations["modules.content.admin.contentAdmin.saveBanner_230"];
         post?: never;
         delete?: never;
         options?: never;
@@ -936,7 +936,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** POST /me/uploads: صور القطع والسلندر وأمر الشراء ومرفقات الرسائل. خاصة دائماً (NFR-11) */
-        post: operations["modules.platform.file.upload_35"];
+        post: operations["modules.platform.file.upload_36"];
         delete?: never;
         options?: never;
         head?: never;
@@ -970,7 +970,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** POST /me/uploads: صور القطع والسلندر وأمر الشراء ومرفقات الرسائل. خاصة دائماً (NFR-11) */
-        post: operations["modules.platform.file.upload_104"];
+        post: operations["modules.platform.file.upload_105"];
         delete?: never;
         options?: never;
         head?: never;
@@ -987,7 +987,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** POST /me/uploads: صور القطع والسلندر وأمر الشراء ومرفقات الرسائل. خاصة دائماً (NFR-11) */
-        post: operations["modules.platform.file.upload_137"];
+        post: operations["modules.platform.file.upload_138"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1470,7 +1470,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["modules.notifications.notification.index_93"];
+        get: operations["modules.notifications.notification.index_94"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1487,7 +1487,7 @@ export interface paths {
             cookie?: never;
         };
         /** للعداد في رأس الصفحة والتطبيق */
-        get: operations["modules.notifications.notification.count_94"];
+        get: operations["modules.notifications.notification.count_95"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1505,7 +1505,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["modules.notifications.notification.readAll_95"];
+        post: operations["modules.notifications.notification.readAll_96"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1521,7 +1521,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["modules.notifications.notification.read_96"];
+        post: operations["modules.notifications.notification.read_97"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1535,7 +1535,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["modules.notifications.notification.index_118"];
+        get: operations["modules.notifications.notification.index_119"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1552,7 +1552,7 @@ export interface paths {
             cookie?: never;
         };
         /** للعداد في رأس الصفحة والتطبيق */
-        get: operations["modules.notifications.notification.count_119"];
+        get: operations["modules.notifications.notification.count_120"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1570,7 +1570,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["modules.notifications.notification.readAll_120"];
+        post: operations["modules.notifications.notification.readAll_121"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1586,7 +1586,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["modules.notifications.notification.read_121"];
+        post: operations["modules.notifications.notification.read_122"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2197,6 +2197,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations["publicContent.page"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/site-content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** تعديلات الأدمن على نصوص الموقع وصوره. ما لا يظهر هنا يعرضه الموقع بنصه وصورته الأصليين */
+        get: operations["publicContent.siteContent"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2975,6 +2992,23 @@ export interface paths {
         get: operations["settings.index"];
         /** PUT /admin/settings {values: {key: value}}: تبويب كامل في طلب واحد، والمحفوظ فقط ما تغيّر */
         put: operations["settings.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/site-content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["siteContent.show"];
+        /** PUT /admin/site-content: يُحفظ المرسَل فقط ويبقى غيره، والقيمة الفارغة تعيد النص أو الصورة الأصلية */
+        put: operations["siteContent.update"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3986,7 +4020,7 @@ export interface operations {
             };
         };
     };
-    "modules.platform.admin.branchAdmin.save_237": {
+    "modules.platform.admin.branchAdmin.save_240": {
         parameters: {
             query?: never;
             header?: never;
@@ -4042,7 +4076,7 @@ export interface operations {
             };
         };
     };
-    "modules.platform.admin.branchAdmin.save_238": {
+    "modules.platform.admin.branchAdmin.save_241": {
         parameters: {
             query?: never;
             header?: never;
@@ -4717,7 +4751,7 @@ export interface operations {
             };
         };
     };
-    "modules.catalog.admin.catalogSetup.saveBrand_202": {
+    "modules.catalog.admin.catalogSetup.saveBrand_203": {
         parameters: {
             query?: never;
             header?: never;
@@ -4799,7 +4833,7 @@ export interface operations {
             };
         };
     };
-    "modules.catalog.admin.catalogSetup.saveCategory_204": {
+    "modules.catalog.admin.catalogSetup.saveCategory_205": {
         parameters: {
             query?: never;
             header?: never;
@@ -4896,7 +4930,7 @@ export interface operations {
             };
         };
     };
-    "modules.catalog.admin.catalogSetup.saveModel_206": {
+    "modules.catalog.admin.catalogSetup.saveModel_207": {
         parameters: {
             query?: never;
             header?: never;
@@ -4954,7 +4988,7 @@ export interface operations {
             };
         };
     };
-    "modules.catalog.admin.catalogSetup.saveBrand_203": {
+    "modules.catalog.admin.catalogSetup.saveBrand_204": {
         parameters: {
             query?: never;
             header?: never;
@@ -5003,7 +5037,7 @@ export interface operations {
             };
         };
     };
-    "modules.catalog.admin.catalogSetup.saveCategory_205": {
+    "modules.catalog.admin.catalogSetup.saveCategory_206": {
         parameters: {
             query?: never;
             header?: never;
@@ -5051,7 +5085,7 @@ export interface operations {
             };
         };
     };
-    "modules.catalog.admin.catalogSetup.saveModel_207": {
+    "modules.catalog.admin.catalogSetup.saveModel_208": {
         parameters: {
             query?: never;
             header?: never;
@@ -5590,7 +5624,7 @@ export interface operations {
             };
         };
     };
-    "modules.content.admin.contentAdmin.savePage_220": {
+    "modules.content.admin.contentAdmin.savePage_221": {
         parameters: {
             query?: never;
             header?: never;
@@ -5691,7 +5725,7 @@ export interface operations {
             };
         };
     };
-    "modules.content.admin.contentAdmin.savePage_222": {
+    "modules.content.admin.contentAdmin.savePage_223": {
         parameters: {
             query?: never;
             header?: never;
@@ -5779,7 +5813,7 @@ export interface operations {
             };
         };
     };
-    "modules.content.admin.contentAdmin.saveFaq_224": {
+    "modules.content.admin.contentAdmin.saveFaq_225": {
         parameters: {
             query?: never;
             header?: never;
@@ -5868,7 +5902,7 @@ export interface operations {
             };
         };
     };
-    "modules.content.admin.contentAdmin.saveFaq_226": {
+    "modules.content.admin.contentAdmin.saveFaq_227": {
         parameters: {
             query?: never;
             header?: never;
@@ -5969,7 +6003,7 @@ export interface operations {
             };
         };
     };
-    "modules.content.admin.contentAdmin.saveBanner_228": {
+    "modules.content.admin.contentAdmin.saveBanner_229": {
         parameters: {
             query?: never;
             header?: never;
@@ -6023,7 +6057,7 @@ export interface operations {
             };
         };
     };
-    "modules.content.admin.contentAdmin.saveBanner_229": {
+    "modules.content.admin.contentAdmin.saveBanner_230": {
         parameters: {
             query?: never;
             header?: never;
@@ -9406,7 +9440,7 @@ export interface operations {
             };
         };
     };
-    "modules.platform.file.upload_35": {
+    "modules.platform.file.upload_36": {
         parameters: {
             query?: never;
             header?: never;
@@ -9493,7 +9527,7 @@ export interface operations {
             };
         };
     };
-    "modules.platform.file.upload_104": {
+    "modules.platform.file.upload_105": {
         parameters: {
             query?: never;
             header?: never;
@@ -9546,7 +9580,7 @@ export interface operations {
             };
         };
     };
-    "modules.platform.file.upload_137": {
+    "modules.platform.file.upload_138": {
         parameters: {
             query?: never;
             header?: never;
@@ -11391,7 +11425,7 @@ export interface operations {
             };
         };
     };
-    "modules.notifications.notification.index_93": {
+    "modules.notifications.notification.index_94": {
         parameters: {
             query?: {
                 category?: "quotes" | "orders" | "service" | "messages" | "marketing" | null;
@@ -11441,7 +11475,7 @@ export interface operations {
             };
         };
     };
-    "modules.notifications.notification.count_94": {
+    "modules.notifications.notification.count_95": {
         parameters: {
             query?: never;
             header?: never;
@@ -11477,7 +11511,7 @@ export interface operations {
             };
         };
     };
-    "modules.notifications.notification.readAll_95": {
+    "modules.notifications.notification.readAll_96": {
         parameters: {
             query?: never;
             header?: never;
@@ -11513,7 +11547,7 @@ export interface operations {
             };
         };
     };
-    "modules.notifications.notification.read_96": {
+    "modules.notifications.notification.read_97": {
         parameters: {
             query?: never;
             header?: never;
@@ -11552,7 +11586,7 @@ export interface operations {
             };
         };
     };
-    "modules.notifications.notification.index_118": {
+    "modules.notifications.notification.index_119": {
         parameters: {
             query?: {
                 category?: "quotes" | "orders" | "service" | "messages" | "marketing" | null;
@@ -11602,7 +11636,7 @@ export interface operations {
             };
         };
     };
-    "modules.notifications.notification.count_119": {
+    "modules.notifications.notification.count_120": {
         parameters: {
             query?: never;
             header?: never;
@@ -11638,7 +11672,7 @@ export interface operations {
             };
         };
     };
-    "modules.notifications.notification.readAll_120": {
+    "modules.notifications.notification.readAll_121": {
         parameters: {
             query?: never;
             header?: never;
@@ -11674,7 +11708,7 @@ export interface operations {
             };
         };
     };
-    "modules.notifications.notification.read_121": {
+    "modules.notifications.notification.read_122": {
         parameters: {
             query?: never;
             header?: never;
@@ -14119,6 +14153,49 @@ export interface operations {
                             seo_title: string | null;
                             seo_description: string | null;
                             updated_at: string | null;
+                        };
+                    };
+                };
+            };
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "publicContent.siteContent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            texts: {
+                                key: string;
+                                text: string;
+                            }[];
+                            photos: {
+                                slot: string;
+                                url: null;
+                                hidden: string;
+                            }[];
                         };
                     };
                 };
@@ -18516,6 +18593,104 @@ export interface operations {
                             updated_at: string | null;
                             updated_by: string | null;
                         }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "siteContent.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description القيمة الفارغة: النص أو الصورة الأصلية */
+                            texts: unknown[];
+                            photos: unknown[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Error overview. */
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    "siteContent.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    texts?: {
+                        /** @enum {string} */
+                        key: "meta.tagline" | "home.heroTitle" | "home.heroText" | "home.heroPhoto" | "home.yearsValue" | "home.yearsLabel" | "home.techniciansValue" | "home.techniciansLabel" | "home.workshopValue" | "home.workshopLabel" | "home.activities" | "home.browseEquipment" | "home.browseEquipmentText" | "home.findPart" | "home.findPartText" | "home.requestService" | "home.requestServiceText" | "home.featured" | "home.brands" | "home.visitUs" | "home.appTitle" | "home.appText" | "services.title" | "services.intro" | "services.howTitle" | "services.cta" | "services.ctaText" | "gallery.title" | "owner.label" | "owner.name" | "owner.kunya" | "owner.about" | "owner.contact" | "services.list.0.title" | "services.list.0.text" | "services.steps.0" | "services.list.1.title" | "services.list.1.text" | "services.steps.1" | "services.list.2.title" | "services.list.2.text" | "services.steps.2" | "services.list.3.title" | "services.list.3.text" | "services.steps.3" | "services.list.4.title" | "services.list.4.text" | "services.steps.4" | "services.list.5.title" | "services.list.5.text" | "services.steps.5" | "gallery.captions.work-3306" | "gallery.captions.work-125e" | "gallery.captions.work-wa320-housing" | "gallery.captions.work-wa320-parts" | "gallery.captions.work-5" | "gallery.captions.work-6" | "gallery.captions.work-7" | "gallery.captions.work-8";
+                        /** @description NFR-14: اللغتان معاً، فلا يبقى الموقع بنص جديد في لغة وقديم في الأخرى */
+                        ar?: string | null;
+                        en?: string | null;
+                    }[];
+                    photos?: {
+                        /** @enum {string} */
+                        slot: "hero-loader" | "home-equipment" | "home-parts" | "home-service" | "service-diesel" | "service-hydraulics" | "service-transmission" | "service-tipper" | "service-breaker" | "service-diagnostics" | "work-3306" | "work-125e" | "work-wa320-housing" | "work-wa320-parts" | "work-5" | "work-6" | "work-7" | "work-8";
+                        /** Format: uuid */
+                        attachment_id?: string | null;
+                        hidden?: boolean;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @description القيمة الفارغة: النص أو الصورة الأصلية */
+                            texts: unknown[];
+                            photos: unknown[];
+                        };
                     };
                 };
             };

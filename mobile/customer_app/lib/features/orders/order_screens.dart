@@ -118,8 +118,14 @@ class _CartLine extends ConsumerWidget {
     }
 
     return Card(child: Padding(padding: const EdgeInsets.all(12), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('${ltr(p['part_number'] as String)} · ${p['brand']}', style: const TextStyle(fontWeight: FontWeight.w700)),
-      Text('${p['name'] ?? ''}'),
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        SizedBox(width: 64, height: 64, child: NetImage(p['cover_image_url'] as String?, height: 64)),
+        const SizedBox(width: 12),
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('${ltr(p['part_number'] as String)} · ${p['brand']}', style: const TextStyle(fontWeight: FontWeight.w700)),
+          Text('${p['name'] ?? ''}'),
+        ])),
+      ]),
       Text(formatMoney(_money(item['unit_price']), lang)),
       if (item['previous_price'] != null)
         Text(s.priceChanged(formatMoney(_money(item['previous_price']), lang), formatMoney(_money(item['unit_price']), lang)),

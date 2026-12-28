@@ -55,6 +55,16 @@ async function Detail({ params }: { params: Props["params"] }) {
             <div className="flex h-full items-center justify-center opacity-50"><LogoMark size={96} /></div>
           )}
         </div>
+        {part.media[0]?.credit && <p className="mt-2 text-xs text-ink-muted">{part.media[0].credit}</p>}
+        {part.media.length > 1 && (
+          <ul className="mt-3 grid grid-cols-4 gap-2">
+            {part.media.slice(1).map((m) => (
+              <li key={m.url} className="relative aspect-square overflow-hidden rounded-sm bg-sand-200">
+                <Image src={m.url} alt="" fill sizes="20vw" className="object-contain" />
+              </li>
+            ))}
+          </ul>
+        )}
         <div>
           <p className="text-sm text-ink-muted">{part.brand.name}</p>
           <h1 className="mt-1 text-2xl md:text-3xl"><span className="num">{part.part_number}</span></h1>
