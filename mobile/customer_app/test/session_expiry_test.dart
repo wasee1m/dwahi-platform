@@ -40,7 +40,7 @@ class _Server implements HttpClientAdapter {
           Headers.contentTypeHeader: ['application/json'],
         });
     final path = options.path;
-    const user = {'full_name': 'سالم', 'needs_onboarding': false};
+    const user = {'full_name': 'عميل', 'needs_onboarding': false};
     if (path == '/auth/otp/request') return reply(200, {'data': <String, dynamic>{}});
     if (path == '/auth/otp/verify') {
       revoked = false;
@@ -75,7 +75,7 @@ void main() {
       child: const CustomerApp(),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('أهلاً سالم'), findsOneWidget);
+    expect(find.text('أهلاً عميل'), findsOneWidget);
     return ProviderScope.containerOf(tester.element(find.byType(CustomerApp)));
   }
 
@@ -123,7 +123,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('تصفح المعدات'), findsOneWidget);
-    expect(find.text('أهلاً سالم'), findsNothing);
+    expect(find.text('أهلاً عميل'), findsNothing);
   });
 
   testWidgets('keeps the customer signed in when refresh fails for a passing reason', (tester) async {

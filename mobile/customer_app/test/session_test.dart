@@ -100,7 +100,7 @@ void main() {
     final api = FakeApi({
       'POST /auth/otp/verify': {
         'access_token': 'a', 'refresh_token': 's.r',
-        'user': {'full_name': 'سالم', 'needs_onboarding': false},
+        'user': {'full_name': 'عميل', 'needs_onboarding': false},
       },
     });
     await tester.pumpWidget(ProviderScope(
@@ -125,6 +125,6 @@ void main() {
     expect(find.text('Caterpillar 1R-0750'), findsOneWidget);
     router.pop();
     await tester.pumpAndSettle();
-    expect(find.text('أهلاً سالم'), findsOneWidget); // الرجوع للرئيسية، لا خروج من التطبيق
+    expect(find.text('أهلاً عميل'), findsOneWidget); // الرجوع للرئيسية، لا خروج من التطبيق
   });
 }

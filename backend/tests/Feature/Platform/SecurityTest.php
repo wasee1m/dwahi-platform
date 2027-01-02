@@ -86,7 +86,7 @@ it('reports a stopped scheduler after five minutes (NFR-20)', function (int $min
 it('limits enquiries per visitor behind a trusted proxy only (NFR-09)', function (array $proxies, int $status) {
     config(['trustedproxy.proxies' => $proxies]);
     $send = fn (string $ip) => $this->withHeaders(['X-Forwarded-For' => $ip])->postJson(api().'/public/leads', [
-        'name' => 'Sami', 'phone' => '91234567', 'topic' => 'other', 'message' => 'Hello',
+        'name' => 'Visitor', 'phone' => '91234567', 'topic' => 'other', 'message' => 'Hello',
     ]);
     foreach (range(1, 3) as $i) {
         $send('203.0.113.10')->assertCreated();

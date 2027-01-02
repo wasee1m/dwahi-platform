@@ -196,7 +196,7 @@ it('records a lost request with its reason and tells the customer (SM-1 1.4, N-2
 it('creates a request on behalf of a phone customer (A-05, 01 §3.2)', function () {
     $s = staffToken($this, 'sales');
     asUser($this, $s)->getJson(api().'/admin/customers/lookup?phone=95555555')->assertOk()->assertJsonPath('data', null);
-    $customer = asUser($this, $s)->postJson(api().'/admin/customers', ['phone' => '9555 5555', 'full_name' => 'خالد'])->assertCreated()->json('data');
+    $customer = asUser($this, $s)->postJson(api().'/admin/customers', ['phone' => '9555 5555', 'full_name' => 'عميل جديد'])->assertCreated()->json('data');
 
     $rfq = asUser($this, $s)->postJson(api().'/admin/rfqs', ['customer_id' => $customer['id'], 'source' => 'phone', 'type' => 'parts',
         'items' => [['free_text' => 'طقم جوانات مضخة', 'quantity' => 1]]])->assertCreated()->json('data');

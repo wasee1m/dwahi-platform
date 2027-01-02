@@ -85,7 +85,7 @@ it('searches requests by name without matching every phone', function () {
 });
 
 it('searches enquiries by name without matching every phone', function () {
-    Lead::query()->create(['name' => 'سالم', 'phone' => '+96891234567', 'topic' => 'parts', 'message' => 'أحتاج فلتراً', 'status' => 'new']);
+    Lead::query()->create(['name' => 'زائر تجريبي', 'phone' => '+96891234567', 'topic' => 'parts', 'message' => 'أحتاج فلتراً', 'status' => 'new']);
 
     asUser($this, staffToken($this, 'sales'))->getJson(api().'/admin/leads?q='.urlencode('لا يوجد'))->assertOk()->assertJsonCount(0, 'data');
 });

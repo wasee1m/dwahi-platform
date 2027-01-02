@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 function postLead($test, array $over = []): string
 {
     $test->postJson(api().'/public/leads', $over + [
-        'name' => 'سالم', 'phone' => '91234567', 'topic' => 'equipment', 'message' => 'أريد حفاراً مستعملاً',
+        'name' => 'زائر تجريبي', 'phone' => '91234567', 'topic' => 'equipment', 'message' => 'أريد حفاراً مستعملاً',
     ])->assertCreated();
 
     return (string) DB::table('leads')->latest('created_at')->value('id');

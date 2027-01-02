@@ -53,7 +53,7 @@ it('unverifies the email on any change, onboarding included', function () {
     customerByPhone()->forceFill(['email' => 'proved@example.com', 'email_verified_at' => now()])->save();
 
     asUser($this, $t)->postJson(api().'/me/onboarding', [
-        'full_name' => 'سالم', 'account_type' => 'individual', 'email' => 'victim@example.com', 'accept_terms' => true, 'accept_privacy' => true,
+        'full_name' => 'عميل تجريبي', 'account_type' => 'individual', 'email' => 'victim@example.com', 'accept_terms' => true, 'accept_privacy' => true,
     ])->assertOk()->assertJsonPath('data.email_verified', false);
 });
 

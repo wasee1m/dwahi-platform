@@ -53,7 +53,7 @@ it('gives the same answer for registered and unregistered numbers (US-07)', func
 it('completes onboarding for a company and records consents (NFR-13)', function () {
     $s = signIn($this);
     $this->withToken($s['access_token'])->postJson(api().'/me/onboarding', [
-        'full_name' => 'سالم البلوشي', 'account_type' => 'company', 'company_name' => 'شركة الخوض للمقاولات',
+        'full_name' => 'عميل الشركة', 'account_type' => 'company', 'company_name' => 'شركة العرض للمقاولات',
         'governorate' => 'muscat', 'accept_terms' => true, 'accept_privacy' => true,
     ])->assertOk()
         ->assertJsonPath('data.needs_onboarding', false)

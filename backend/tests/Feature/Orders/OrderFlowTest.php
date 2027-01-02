@@ -195,7 +195,7 @@ it('delivers to a saved address with the governorate fee and a phone confirmatio
     $c = customerToken($this);
     $address = asUser($this, $c)->postJson(api().'/me/addresses', [
         'label' => 'موقع صحار', 'kind' => 'delivery', 'governorate' => 'north_batinah', 'wilayat' => 'صحار', 'organization_id' => null,
-        'contact_name' => 'سالم', 'contact_phone' => '99112233',
+        'contact_name' => 'عميل تجريبي', 'contact_phone' => '99112233',
     ])->assertCreated()->json('data.id');
     $muscat = asUser($this, $c)->postJson(api().'/me/addresses', [
         'label' => 'مسقط', 'kind' => 'delivery', 'governorate' => 'muscat', 'wilayat' => 'بوشر', 'organization_id' => null,
@@ -210,7 +210,7 @@ it('delivers to a saved address with the governorate fee and a phone confirmatio
 
     $order = asUser($this, $c)->postJson(api().'/me/orders', ['fulfillment' => 'delivery', 'address_id' => $address, 'organization_id' => null, 'accept_returns_policy' => true])
         ->assertCreated()->json('data');
-    expect($order['delivery_address']['contact_name'])->toBe('سالم')->and($order['totals']['delivery_fee']['amount'])->toBe('5.000');
+    expect($order['delivery_address']['contact_name'])->toBe('عميل تجريبي')->and($order['totals']['delivery_fee']['amount'])->toBe('5.000');
 
     $s = staffToken($this, 'parts_staff');
     asUser($this, $s)->postJson(api()."/admin/orders/{$order['id']}/process")->assertStatus(409)->assertJsonPath('error.code', 'PHONE_CONFIRMATION_REQUIRED');

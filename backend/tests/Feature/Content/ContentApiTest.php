@@ -15,7 +15,7 @@ it('serves published pages, FAQs and branches', function () {
 
 it('stores a lead and normalises a local Omani mobile to E.164', function () {
     $this->postJson(api().'/public/leads', [
-        'name' => 'أحمد', 'phone' => '9123 4567', 'topic' => 'parts', 'message' => 'أحتاج فلتر', 'branch_code' => 'SOH',
+        'name' => 'زائر تجريبي', 'phone' => '9123 4567', 'topic' => 'parts', 'message' => 'أحتاج فلتر', 'branch_code' => 'SOH',
     ])->assertCreated();
 
     $lead = Lead::query()->sole();
@@ -23,7 +23,7 @@ it('stores a lead and normalises a local Omani mobile to E.164', function () {
 });
 
 it('accepts international numbers', function () {
-    $this->postJson(api().'/public/leads', ['name' => 'Sami', 'phone' => '00963 944 123 456', 'topic' => 'equipment', 'message' => 'Export'])
+    $this->postJson(api().'/public/leads', ['name' => 'Visitor', 'phone' => '00963 944 123 456', 'topic' => 'equipment', 'message' => 'Export'])
         ->assertCreated();
     expect(Lead::query()->sole()->phone)->toBe('+963944123456');
 });

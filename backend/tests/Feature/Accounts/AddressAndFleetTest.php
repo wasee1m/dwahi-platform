@@ -10,7 +10,7 @@ function addressInput(array $over = []): array
 {
     return $over + [
         'label' => 'مستودع الخوض', 'kind' => 'both', 'governorate' => 'muscat', 'wilayat' => 'السيب',
-        'description' => 'خلف المحطة', 'latitude' => 23.6, 'longitude' => 58.2, 'contact_name' => 'سالم', 'contact_phone' => '9555 4444',
+        'description' => 'خلف المحطة', 'latitude' => 23.6, 'longitude' => 58.2, 'contact_name' => 'عميل تجريبي', 'contact_phone' => '9555 4444',
     ];
 }
 

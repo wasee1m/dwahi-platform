@@ -32,7 +32,7 @@ class SignedIn extends TokenStore {
 }
 
 Map<String, dynamic> me({bool company = false}) => {
-      'id': 'u1', 'full_name': 'سالم', 'phone': '+96891234567', 'email': null, 'email_verified': false, 'needs_onboarding': false,
+      'id': 'u1', 'full_name': 'عميل', 'phone': '+96891234567', 'email': null, 'email_verified': false, 'needs_onboarding': false,
       'organizations': [
         if (company) {'id': 'o1', 'name': 'شركة الخوض', 'role': 'owner', 'can_approve_quotes': true},
       ],
@@ -173,7 +173,7 @@ void main() {
       'id': 'o1', 'name': 'شركة الخوض', 'cr_number': null, 'governorate': 'muscat', 'preapproval_limit': {'amount': '0.000', 'currency': 'OMR'},
       'can_manage': true, 'my_role': 'owner', 'invitations': <Object>[],
       'members': [
-        {'user_id': 'u1', 'name': 'سالم', 'phone': '+96891234567', 'status': 'active', 'role': 'owner', 'can_approve_quotes': true},
+        {'user_id': 'u1', 'name': 'عميل', 'phone': '+96891234567', 'status': 'active', 'role': 'owner', 'can_approve_quotes': true},
       ],
     };
     final api = FakeApi({
@@ -279,6 +279,6 @@ void main() {
     expect(api.posts.last.$1, '/me/deletion');
     expect(store.refresh, isNull);
     expect(find.text('تصفح المعدات'), findsOneWidget);
-    expect(find.text('أهلاً سالم'), findsNothing);
+    expect(find.text('أهلاً عميل'), findsNothing);
   });
 }

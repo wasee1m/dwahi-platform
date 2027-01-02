@@ -38,7 +38,7 @@ void main() {
 
   testWidgets('home shows a quote that arrived while another screen was on top', (tester) async {
     final api = FakeApi({
-      '/me': {'full_name': 'سالم', 'needs_onboarding': false},
+      '/me': {'full_name': 'عميل', 'needs_onboarding': false},
       '/me/rfqs': <Map<String, dynamic>>[],
       '/me/notifications/count': {'unread_count': 0},
     });
@@ -47,7 +47,7 @@ void main() {
       child: const CustomerApp(),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('أهلاً سالم'), findsOneWidget);
+    expect(find.text('أهلاً عميل'), findsOneWidget);
 
     final router = ProviderScope.containerOf(tester.element(find.byType(CustomerApp))).read(routerProvider);
     router.push('/notifications');
